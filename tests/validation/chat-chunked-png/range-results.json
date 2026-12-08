@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-08",
+  "status": "VERIFIED_CONNECTOR_RANGE_REASSEMBLY_ONLY",
+  "source_commit": "a0dfe1e40dd9568d4dbde4f8a0c31a8bdb7458bc",
+  "source_path": "tests/validation/v0.2.0/1000358488.png",
+  "bytes": 49255,
+  "git_blob_sha": "625cc5d6cae48c90f9c27177b8d1d7b7b7140251",
+  "sha256": "7fc5eb75b1f0ed1f4f2953874ee76657084d062d71e3801449e8b5c003f1269c",
+  "original_local_png_verified": true,
+  "expected_hashes_calculated_from_actual_mounted_original_in_python": true,
+  "sha256_implementation_known_answer_abc_passed": true,
+  "block_bytes": 8192,
+  "rows": [
+    {
+      "index": 0,
+      "offset": 0,
+      "bytes": 8192,
+      "start_line": 1,
+      "end_line": 183,
+      "returned_chars": 11162,
+      "sha256": "146832aaf6d3a1225373ec476f187721b805a54d8667cbd65d3562baa5f61e7b"
+    },
+    {
+      "index": 1,
+      "offset": 8192,
+      "bytes": 8192,
+      "start_line": 183,
+      "end_line": 365,
+      "returned_chars": 11162,
+      "sha256": "fe7783b283ca50f3588e1ac6b5c5010d6943846e019586a476080763c8de8901"
+    },
+    {
+      "index": 2,
+      "offset": 16384,
+      "bytes": 8192,
+      "start_line": 365,
+      "end_line": 547,
+      "returned_chars": 11162,
+      "sha256": "a93b3ce1302079a0820422fa7c108ec1bc2231ca375bd36f29ed720083f14e20"
+    },
+    {
+      "index": 3,
+      "offset": 24576,
+      "bytes": 8192,
+      "start_line": 547,
+      "end_line": 729,
+      "returned_chars": 11162,
+      "sha256": "8e3b1e5ec5c8a1487b51bee7387952d79ca0bf4545aea2f028fb8d2af55f26f5"
+    },
+    {
+      "index": 4,
+      "offset": 32768,
+      "bytes": 8192,
+      "start_line": 729,
+      "end_line": 911,
+      "returned_chars": 11162,
+      "sha256": "d87b494c73f022a077609a71ac5e9de6357480746852b44a82bcd811ce558c1f"
+    },
+    {
+      "index": 5,
+      "offset": 40960,
+      "bytes": 8192,
+      "start_line": 911,
+      "end_line": 1093,
+      "returned_chars": 11162,
+      "sha256": "f87469d91222e1b3dd95077746897bf646d040bcfa87e2383a326b559d6f9802"
+    },
+    {
+      "index": 6,
+      "offset": 49152,
+      "bytes": 103,
+      "start_line": 1093,
+      "end_line": 1095,
+      "returned_chars": 158,
+      "sha256": "d530f573ade85ae59626533e02d5c5cf2fbc992b139fb57a8025f1e6181107c8"
+    }
+  ],
+  "full_response_chars": 66771,
+  "first_two_lines_chars": 121,
+  "canonical_reencoding_verified": true,
+  "whole_sha256_matches_original": true,
+  "new_upload_performed": false,
+  "local_file_written": false,
+  "upstream_byte_range_proven": false,
+  "actions_transport_used": false,
+  "raw_git_blob_fetch": "REJECTED_UTF8_ONLY",
+  "max_verified_live_roundtrip_bytes": 8193,
+  "approved_direct_target_bytes": 5000000
+}
