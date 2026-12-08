@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "source_commit": "72f6918553ed1b27e469d3d6a3eb36b251a38b78",
+  "source_manifest": "tests/validation/library-multiformat/manifest.json",
+  "status": "VERIFIED_IN_CONNECTOR_CONTEXT_ONLY",
+  "transport": "fetch_file encoding=base64",
+  "target_cutoff_bytes": 5000000,
+  "target_cutoff_qualified": false,
+  "files_verified": 6,
+  "bytes_verified": 979256,
+  "largest_verified_bytes": 635000,
+  "hashes_computed": [
+    "SHA-256",
+    "Git blob SHA-1"
+  ],
+  "files": [
+    {
+      "name": "sample.bin",
+      "bytes": 2048,
+      "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+      "git_blob_sha": "e57fd5b4e8e07e39a62591e0851986e97116111c",
+      "raw_base64_chars": 2778
+    },
+    {
+      "name": "sample.png",
+      "bytes": 12420,
+      "sha256": "ec0bb5e6dd7bf1e59a6e2fbbb2487ced9ebbfb649262dc9df65d6960dc93f0cb",
+      "git_blob_sha": "a1963685819c3d424ea24058d89c60f03e633ac5",
+      "raw_base64_chars": 16836
+    },
+    {
+      "name": "sample.jpg",
+      "bytes": 61710,
+      "sha256": "e6815736483cdd5ec0d95947e7ef57d04a7f941c01b6b9ffa45b62491c3e0156",
+      "git_blob_sha": "70b453e5ad734a3d309dec3de1b99b4f81dc68ca",
+      "raw_base64_chars": 83652
+    },
+    {
+      "name": "sample.wav",
+      "bytes": 128044,
+      "sha256": "de518556583cafb746dd2a07b9f79afd7ff4ee4aded3438bcea70ceb96a44b36",
+      "git_blob_sha": "1f232ed34650131a6d01ebc73957cf5ac4a377a8",
+      "raw_base64_chars": 173574
+    },
+    {
+      "name": "sample.pdf",
+      "bytes": 140034,
+      "sha256": "b82158bdead03b46d69afcb38e21cdd627c4ccdd87daed9bdbf76a16cf682d6b",
+      "git_blob_sha": "80e1308007c8639778dabe578a5a674bd030ae40",
+      "raw_base64_chars": 189824
+    },
+    {
+      "name": "sample.zip",
+      "bytes": 635000,
+      "sha256": "65c1daac50f37237f84f525af369b739156ac7c79a5c7ffd7871d7e1470168b9",
+      "git_blob_sha": "0620246f2d1afa48e8537761f69c802d8a9e317c",
+      "raw_base64_chars": 860780
+    }
+  ],
+  "local_writes": 0,
+  "local_status": "BLOCKED_TRANSPORT",
+  "file_references_returned": 0,
+  "actions_runs": 0,
+  "actions_artifacts_created": 0,
+  "limitations": [
+    "No supported connector-to-local byte writer found",
+    "No gh executable in local runtime",
+    "DNS failure for exact public raw URL",
+    "Web-open/container download path unavailable",
+    "No >=1 MB fixture in current public repo tree; 5 MB target unqualified"
+  ]
+}
