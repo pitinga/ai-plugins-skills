@@ -1,0 +1,19 @@
+# Ordinary Chat PNG chunk qualification
+
+Owner rule: one iteration for files up to 8 KiB inclusive (8,192 original bytes); larger files use numbered 8,192-byte raw chunks and one smaller tail where necessary. Encode every chunk separately in canonical Base64; 8,192 raw bytes become 10,924 characters. Do not concatenate separately padded Base64 strings. Decode each block, verify its position, size and hash, then concatenate bytes and encode the final blob if uploading. Verify the independent whole-file SHA-256 and Git object SHA before/after transfer; exclusive local write, read back and compare the actual original. No Actions transfer, Work, Codex, external server or Library staging.
+
+## Local algorithm test
+
+Run with Python 3.13.5 and preinstalled Pillow 12.3.0 (the test does not add a production dependency):
+```sh
+python tests/validation/chat-chunked-png/probe.py
+```
+Use Python without -O. Fixtures are exact-sized valid high-entropy synthetic RGB PNGs with uncompressed IDAT and a private ancillary padding chunk. Full image decode and verify succeeded after two local JSON/Base64 relay directions, actual write/read-back and byte equality. 16 sizes from 4,096 to 50,000,000 bytes, 94,060,864 original bytes total, 11,487 blocks each direction. Six negative cases rejected: missing, reversed, duplicate, extra, truncated and modified block. Initial fixture generation underestimated DEFLATE framing overhead at 25 MB; increased reserved padding for >=64 KiB and re-ran all tests successfully. This is an experimental in-memory local algorithm test, not a production streaming receiver, not Chat connector qualification. Source SHA-256 7521626a5477533093e2354d5a2c0c6ba663af75ef51768839fc611e7b234955.
+
+## Actual Chat transfers
+
+Two original locally generated images were literally relayed as Base64 through the authenticated GitHub connector and retrieved from immutable commits. The 4,096-byte file used one block. The 8,193-byte file used 8,192+1 bytes; the receiver decoded each separately and assembled the original in the same connector invocation before create_blob. The returned Git blob ID matched the source. For download, fetch_file returned the entire blob inside the connector execution context; it was decoded there, and each block was emitted separately (two calls for 8,193). The assistant copied these actual returned blocks to Python; restore verified each block against the source manifest, verified the whole SHA-256 and Git object SHA, wrote exclusively, re-read and compared original bytes, and Pillow verified image integrity. Both tests passed. No substitute fixture generated during restore. See chat-results.json for immutable commits and digests. Only these two verified PNGs retained in Git. No fragment commits or Actions artifacts.
+
+## Scalability blocker
+
+16 KiB and larger actual Chat transfers remain untested. At 50 MB, 6,104 blocks per direction, 12,208 block relays total, 66,674,804 Base64 characters each direction excluding envelopes, and approximately 133.35 million characters both ways are required. The previous 16 KiB single-output truncation is mitigated per block, not a proven overall limit. No hard maximum measured. The connector invocation cannot preserve a writable byte buffer between independent calls; the actual 8,193-byte upload gathered its two blocks in a single invocation. Full connector fetch_file payload is still bounded by upstream response capabilities even if split for presentation. Automatic persistence and materialization remain open. Do not mistake local 50 MB success for a real Chat transfer; do not change qualified production cutoff. Keep prior 0.2.0 installed and fallback intact. Next qualify two full blocks, then progressively larger actual Chat transfers only if the receiving state and materialization can be automated. No new credentials or server.

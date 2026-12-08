@@ -70,3 +70,7 @@ def restore(copied, expected_size, expected_sha256, expected_git_sha, destinatio
     if Path(destination).read_bytes() != data:
         raise ValueError("read-back mismatch: destination may exist")
 ```
+
+## Chunked variant
+
+See [the 8 KiB PNG experiments](../tests/validation/chat-chunked-png/README.md). The single-message truncation is not the same as an overall transfer limit. 4,096- and 8,193-byte actual Chat round-trips passed; 50 MB local loopback only. Larger live sizes remain unqualified.

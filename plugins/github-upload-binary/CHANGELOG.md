@@ -2,6 +2,8 @@
 
 ## 0.2.1 — unreleased
 
+- Experimental 8 KiB PNG chunk strategy: 16 local loopback sizes through 50 MB; actual ordinary-Chat GitHub round-trip at 4,096 and 8,193 bytes. Larger live transfer and automatic receiver remain unqualified.
+
 - Documented and live-tested direct Base64 text transfer in ordinary Chat: five full round-trips through 8 KiB, 16 KiB probe blocked by local output truncation. No universal maximum established.
 
 - Added synthetic linked/embedded MCP host test harness; 26 local tests passed through 50 MB. Real ChatGPT host and direct GitHub transfer remain unqualified; official tunnel envelope is 10 MiB.

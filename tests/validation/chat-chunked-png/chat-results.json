@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-08",
+  "transport": "ordinary Chat: explicit Base64 relay, create_blob and fetch_file",
+  "block_bytes": 8192,
+  "live": [
+    {
+      "bytes": 4096,
+      "blocks": 1,
+      "last_block": 4096,
+      "sha256": "c95cd26fc13dc463926c4b8295a4d5103229a41150ec1c4633cbe2eee25c0e40",
+      "git_blob_sha": "a5c90f816dd6b076730d345f3c316b6cff74a596",
+      "dimensions": [
+        32,
+        36
+      ],
+      "status": "VERIFIED_CHAT_ROUNDTRIP",
+      "path": "tests/validation/chat-chunked-png/sample-4096.png",
+      "commit": "b93c05fdd0321c5581f66fc98fa7b59821597489"
+    },
+    {
+      "bytes": 8193,
+      "blocks": 2,
+      "last_block": 1,
+      "sha256": "28e40448ce529ea9ee66be4705b14bba356d8cbfb5ade681256f1e7dbc0f5a65",
+      "git_blob_sha": "e7e2a52ff03718460f6c78593a1233fc462f24aa",
+      "dimensions": [
+        32,
+        79
+      ],
+      "status": "VERIFIED_CHAT_ROUNDTRIP",
+      "path": "tests/validation/chat-chunked-png/sample-8193.png",
+      "commit": "3cc7e2997a4cb47876914791d63941640c14335c"
+    }
+  ],
+  "local_count": 16,
+  "local_total_bytes": 94060864,
+  "local_blocks_each_direction": 11487,
+  "local_negative_tests_passed": 6,
+  "max_live_verified_bytes": 8193,
+  "max_local_verified_bytes": 50000000,
+  "live_limit_known": false,
+  "larger_live_tests_status": "NOT_TESTED",
+  "actions_transport_used": false,
+  "library_staging_used": false,
+  "custom_mcp_used": false,
+  "limitations": [
+    "8193-byte live test is one full block and a one-byte tail; two full blocks not yet tested live",
+    "Upload blocks were combined in one connector execution; independent calls do not share durable buffers",
+    "For download, connector fetched the whole immutable blob before emitting individual raw-byte blocks; not an upstream ranged byte retrieval implementation",
+    "No automatic connector-to-local writer or persistent receiver available; full 50 MB relay needs 6104 blocks per direction and 66,674,804 Base64 characters per direction",
+    "No live 16 KiB or larger result is claimed; local loopback is not qualification"
+  ]
+}
