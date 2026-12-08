@@ -3,7 +3,7 @@
 ## 0.1.0 — GitHubUploadBinary baseline
 - Source import and repository governance: initial baseline.
 - Offline uploader tests: 15/15 passed.
-- Live ChatGPT-to-GitHub byte transport: OPEN, blocking qualification.
+- Historical private Page upload: qualified four original PNGs; preserved as route D.
 - CI evidence, security scanning, release packaging and Copilot review: OPEN.
 
 ## 0.2.0 — GitHubBinaryTransfer (candidate)
@@ -31,3 +31,6 @@ BT-01: the earlier private Page route remains historically qualified. A new nati
 
 ### Native Library multiformat qualification
 Six synthetic formats BIN/PNG/JPG/WAV/PDF/ZIP (979256 bytes) passed private Library text staging, exact-ID rediscovery, bounded reads and original Git blob ID comparison. ZIP crossed 800,000 encoded-character chunk boundary; grouped reads prevented per-execution tool-call exhaustion. Immutable read-back and temporary cleanup evidence required in PR #1. Prior native PNG candidate CI 47964769022 passed. BT-03 reverse local host transfer and larger Library sizes still open; no release/account update.
+
+### Reproducibility package
+Prior native multiformat candidate CI 47967130566 passed. All 6/6 immutable read-backs and 7/7 temporary staging cleanup operations passed at 72f6918553ed1b27e469d3d6a3eb36b251a38b78. BT-01 native upload proven in the tested host; new self-contained runbook, local preparation script, unit tests and connector reference code packaged under the existing plugin ID. Run candidate CI and qualify the exact reusable code in the host. BT-03 larger native Library sizes and reverse local transfer remain open. No release or account update.
