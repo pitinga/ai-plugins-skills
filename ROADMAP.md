@@ -40,3 +40,6 @@ Prior reusable preparation package CI passed (47968182475). Direct raw GitHub do
 
 ### Native inverse qualification passed (alternative artifact route)
 BT-03 six-format native round-trip: 6/6 files, 979,256 bytes, all original SHA-256 and Git object IDs match after local ChatGPT extraction and re-read. Runner read-only Base64 download job 147149503062 in run 47968861133 succeeded; artifact 16127317181 was handed off by the authenticated connector and independently verified (826,602 bytes, SHA-256 ce101425275880fe38c31ced628c64b8e4f8beeea3a24db9c72e18f6f8203752). Source 72f6918553ed1b27e469d3d6a3eb36b251a38b78; workflow fd52b4bae789b3f41ac786ca4b030d6b5185c538. Reproducible native download runbook and inverse-evidence.json added. Literal reverse Library text writing is not proven; larger native host sizes and generalization/security/release gates remain. No release or account update.
+
+### Historical release gate
+Owner approved archival v0.1.0 before v0.2.0 merge. Scoped CI job targets only 518fcaf9ff6d0b2d2ce4636a73f4fa3cf8854f5f; verifies exact ZIP, SHA-256, file inventory and restored assets. Pending actual release evidence. Remove job before merge; keep security, Copilot and release qualification gates.
