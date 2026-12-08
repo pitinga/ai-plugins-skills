@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import base64
 import json
 import os
 import re
@@ -12,47 +11,14 @@ import tempfile
 from pathlib import Path
 from urllib.parse import quote
 
-from upload_binary import Blocked, GhApi, MAX_FILE, MAX_BATCH, blob_sha, sha256
+from upload_binary import (Blocked, GhApi, MAX_FILE, MAX_BATCH, blob_sha, sha256,
+                           portable_path, check_paths, decode_bounded_base64)
 
 
 def checked_sha(value):
     if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{40}", value):
         raise Blocked("BLOCKED_VERIFY", "Invalid Git object ID")
     return value
-
-
-def portable_path(value):
-    # A deliberately portable subset, including protection against NTFS streams,
-    # device names, ambiguous paths, and repository metadata.
-    if not isinstance(value, str):
-        raise Blocked("BLOCKED_POLICY", "Path must be a string")
-    for part in value.split("/"):
-        if (not part or part in (".", "..") or part.endswith((".", " "))
-                or any(ord(c) < 32 or ord(c) == 127 or c in '\\:*?"<>|' for c in part)
-                or part.casefold() == ".git"
-                or re.fullmatch(r"(?i:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])", part.split(".")[0])):
-            raise Blocked("BLOCKED_POLICY", f"Unsafe or nonportable path: {value!r}")
-    return value
-
-
-def check_paths(paths):
-    folded = [portable_path(p).casefold() for p in paths]
-    if len(set(folded)) != len(folded):
-        raise Blocked("BLOCKED_POLICY", "Duplicate or case-colliding paths")
-    paths_set = set(folded)
-    for name in folded:
-        parts = name.split("/")
-        if any("/".join(parts[:i]) in paths_set for i in range(1, len(parts))):
-            raise Blocked("BLOCKED_POLICY", "File and directory path collision")
-    # Reject differently cased directory aliases as well as final names.
-    parents = {}
-    for name in paths:
-        parts = name.split("/")
-        for i in range(1, len(parts)):
-            parent = "/".join(parts[:i])
-            previous = parents.setdefault(parent.casefold(), parent)
-            if previous != parent:
-                raise Blocked("BLOCKED_POLICY", "Case-colliding directory paths")
 
 
 def read_remote(api, repo, ref, requests, expected=None):
@@ -105,14 +71,9 @@ def read_remote(api, repo, ref, requests, expected=None):
         try:
             if raw.get("sha") != git_sha or raw.get("size") != size or raw.get("encoding") != "base64":
                 raise ValueError("incorrect metadata")
-            encoded = "".join(raw["content"].split())
-            if len(encoded) != 4 * ((size + 2) // 3):
-                raise ValueError("incorrect encoded length")
-            data = base64.b64decode(encoded, validate=True)
-            if len(data) != size or blob_sha(data) != git_sha:
+            data = decode_bounded_base64(raw["content"], size)
+            if blob_sha(data) != git_sha:
                 raise ValueError("incorrect decoded bytes")
-            if base64.b64encode(data).decode("ascii") != encoded:
-                raise ValueError("noncanonical Base64")
         except (KeyError, TypeError, ValueError, AttributeError) as exc:
             raise Blocked("BLOCKED_VERIFY", f"Invalid Git blob: {remote}") from exc
         if data.startswith(b"version https://git-lfs.github.com/spec/v1\n"):
@@ -164,7 +125,7 @@ def local_state(root, name, data):
         return "IDENTICAL" if f.read(len(data) + 1) == data else "DIFFERENT"
 
 
-def write_new(root, name, data):
+def write_new(root, name, data, on_published):
     target, s = local_target(root, name, create=True)
     if s is not None:
         raise Blocked("BLOCKED_POLICY", f"Destination appeared during write: {name}")
@@ -177,6 +138,8 @@ def write_new(root, name, data):
         # Atomic publication without replacement. If the filesystem cannot
         # hard-link, fail closed. Never fall back to overwriting the destination.
         os.link(tmp, target)
+        # Record publication before temporary cleanup and read-back.
+        on_published(name)
     finally:
         os.unlink(tmp)
     if local_state(root, name, data) != "IDENTICAL":
@@ -198,7 +161,7 @@ def transfer(api, repo, ref, requests, root, *, expected=None, operation="downlo
     for name, data, receipt in files:
         rows.append(dict(receipt, local_state=local_state(root, name, data)))
     result = {"repository": repo, "ref": ref, "commit": head, "operation": operation,
-              "files": rows, "written": []}
+              "files": rows, "written": [], "verified_written": [], "uncertain": []}
     if operation == "verify":
         return dict(result, status="VERIFIED" if all(r["local_state"] == "IDENTICAL" for r in rows)
                     else "VERIFY_MISMATCH")
@@ -208,16 +171,27 @@ def transfer(api, repo, ref, requests, root, *, expected=None, operation="downlo
         return dict(result, status="PLAN_READY")
     # Preflight the entire batch before any write. Individual publications
     # are atomic; the batch is not a filesystem transaction.
+    pending = None
     try:
         for (name, data, _), row in zip(files, rows):
             if local_state(root, name, data) != row["local_state"]:
                 raise Blocked("BLOCKED_POLICY", f"Destination changed after preflight: {name}")
             if row["local_state"] == "MISSING":
-                write_new(root, name, data)
-                result["written"].append(name)
+                pending = name
+                write_new(root, name, data, result["written"].append)
+                result["verified_written"].append(name)
+                pending = None
         if any(local_state(root, name, data) != "IDENTICAL" for name, data, _ in files):
             raise Blocked("BLOCKED_VERIFY", "Final local batch verification failed")
     except (OSError, Blocked) as exc:
+        # Never infer that a failed operation left no destination.
+        result["uncertain"] = [n for n in result["written"]
+                               if n not in result["verified_written"]]
+        if pending is not None and pending not in result["uncertain"]:
+            result["uncertain"].append(pending)
+        if pending is None:
+            # A final recheck failure can invalidate earlier verification.
+            result["uncertain"] = [name for name, _, _ in files]
         return dict(result, status="BLOCKED_PARTIAL", error=str(exc))
     return dict(result, status="VERIFIED_LOCAL")
 

@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
-from upload_binary import Artifact, Blocked, blob_sha, sha256, upload
+from upload_binary import Artifact, Blocked, blob_sha, sha256, upload, decode_bounded_base64
 
 
 class MockGitHub:
@@ -94,6 +94,42 @@ class UploadTests(unittest.TestCase):
         self.api.add(Artifact('docs',b'file'))
         with self.assertRaises(Blocked):self.run_upload(apply=True)
         self.assertFalse(self.writes())
+    def test_portable_upload_paths(self):
+        for name in ("CON", "con.txt", "NUL", "COM1.log", "a.", "a ", "a:stream",
+                     ".github/workflows", ".gitattributes/file", "LPT².txt"):
+            with self.subTest(name=name), self.assertRaises(Blocked):
+                Artifact(name, b"x")
+        self.assertFalse(self.writes())
+
+    def test_batch_case_aliases(self):
+        for paths in (("A.png", "a.PNG"), ("Dir/one", "dir/two"), ("a", "a-", "A/child")):
+            with self.subTest(paths=paths), self.assertRaises(Blocked):
+                self.run_upload([Artifact(p, b"x") for p in paths], apply=True)
+        self.assertFalse(self.writes())
+
+    def test_existing_tree_case_alias(self):
+        self.api.add(Artifact("Docs/old.png", b"old"))
+        with self.assertRaises(Blocked):
+            self.run_upload(apply=True)
+        self.assertFalse(self.writes())
+
+    def test_existing_file_case_alias(self):
+        self.api.add(Artifact("docs/ASSET.PNG", b"old"))
+        with self.assertRaises(Blocked):
+            self.run_upload(apply=True)
+        self.assertFalse(self.writes())
+
+    def test_decode_bounds_before_normalization(self):
+        class Oversized(str):
+            def replace(self, *args):
+                raise AssertionError("Must reject before normalization")
+        with self.assertRaises(ValueError):
+            decode_bounded_base64(Oversized("YQ==" + "\n" * 20), 1)
+        self.assertEqual(decode_bounded_base64("YQ==\r\n", 1), b"a")
+        for bad in ("YR==", "YQ= ", "YQ==AAAA"):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                decode_bounded_base64(bad, 1)
+
     def test_git_sha_known_empty(self):self.assertEqual(blob_sha(b''),'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391')
 
 if __name__=='__main__':unittest.main()
