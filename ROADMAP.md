@@ -43,3 +43,6 @@ BT-03 six-format native round-trip: 6/6 files, 979,256 bytes, all original SHA-2
 
 ### Historical release gate
 Owner approved archival v0.1.0 before v0.2.0 merge. Scoped CI job targets only 518fcaf9ff6d0b2d2ce4636a73f4fa3cf8854f5f; verifies exact ZIP, SHA-256, file inventory and restored assets. Pending actual release evidence. Remove job before merge; keep security, Copilot and release qualification gates.
+
+### Rollback gate completed; security audit
+v0.1.0 release and tag verified at original main commit. ZIP 18,903 bytes; SHA-256 bb409b7c7ebd11a7a78c23b63148f4d385f9ae6d386aa750983850d09b966bed. 15 baseline tests, 11 exact restored files and three release assets verified by CI 47972398550. One-time archive job removed. New security jobs and regression tests require actual passing evidence; request Copilot review before merge. See docs/release-audit-0.2.0.md.

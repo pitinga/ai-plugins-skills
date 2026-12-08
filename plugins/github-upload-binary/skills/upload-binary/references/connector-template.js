@@ -20,7 +20,10 @@ function sha256(data) {
   return H.map(x=>x.toString(16).padStart(8,"0")).join("");
 }
 function decodeBase64(s) {
-  if (typeof s!=="string" || s.length%4 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(s)) throw Error("Invalid Base64");
+  // Avoid a repeated-group regex over megabyte payloads (stack exhaustion).
+  if (typeof s!=="string" || s.length%4 || s.length>4*Math.ceil(25*1024*1024/3) || /[^A-Za-z0-9+/=]/.test(s)) throw Error("Invalid Base64");
+  const firstPad=s.indexOf("=");
+  if(firstPad!==-1 && !((firstPad===s.length-1)||(firstPad===s.length-2&&s.endsWith("==")))) throw Error("Invalid padding");
   const pad=s.endsWith("==")?2:s.endsWith("=")?1:0;
   if (pad===2 && (BASE64_ALPHABET.indexOf(s[s.length-3])&15) || pad===1 && (BASE64_ALPHABET.indexOf(s[s.length-2])&3)) throw Error("Noncanonical padding");
   const out=new Uint8Array(s.length/4*3-pad);let p=0;

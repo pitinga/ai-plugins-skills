@@ -36,3 +36,6 @@ The requested six-file GitHub-to-ChatGPT download completed successfully: actual
 
 ## Approved historical release preservation
 Owner authorized v0.1.0 tag, archival release with installable ZIP and checksums, restore verification, then v0.2.0 audit/merge/release/account update. Main remains 518fcaf9ff6d0b2d2ce4636a73f4fa3cf8854f5f. One-time owner PR job archive-approved-010 checks out the fixed baseline, tests it, builds an exact package from Git objects, creates only v0.1.0 if absent, downloads and compares all three release assets, and verifies main unchanged. No overwrite, no new credentials. Check actual job and release evidence before closing the gate; remove the one-time publication job before merge. Security/Copilot gates remain open. No merge or account update authorized before preservation is proven.
+
+## Release gate checkpoint
+Steps 1–3 complete: v0.1.0 release/tag and installable ZIP verified, main unchanged, CI 47972398550 all seven jobs passed. One-time archive job removed; audit fixes and scanner/Node24 tests grouped into one commit. Review docs/release-audit-0.2.0.md, actual scan results and Copilot findings before merge. Steps 4–7 remain pending. No account update.

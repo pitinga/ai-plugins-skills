@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from download_binary import read_remote, transfer, portable_path
+from download_binary import read_remote, transfer, portable_path, check_paths
 from upload_binary import Artifact, Blocked, blob_sha, sha256, upload
 from test_upload_binary import MockGitHub
 
@@ -144,6 +144,15 @@ class TransferTests(unittest.TestCase):
         self.req = [("p.png", "a"), ("raw.bin", "a/b")]
         with self.assertRaises(Blocked):
             self.run_transfer()
+
+    def test_nonadjacent_ancestor_collision(self):
+        # A lexicographic neighbor check can miss a/child when a- is between.
+        with self.assertRaises(Blocked):
+            check_paths(["a", "a-", "a/child"])
+
+    def test_directory_case_alias(self):
+        with self.assertRaises(Blocked):
+            check_paths(["Dir/one", "dir/two"])
 
     def test_symlink_refusal(self):
         try:

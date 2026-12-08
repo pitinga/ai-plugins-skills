@@ -39,9 +39,20 @@ def check_paths(paths):
     folded = [portable_path(p).casefold() for p in paths]
     if len(set(folded)) != len(folded):
         raise Blocked("BLOCKED_POLICY", "Duplicate or case-colliding paths")
-    ordered = sorted(folded)
-    if any(b.startswith(a + "/") for a, b in zip(ordered, ordered[1:])):
-        raise Blocked("BLOCKED_POLICY", "File and directory path collision")
+    paths_set = set(folded)
+    for name in folded:
+        parts = name.split("/")
+        if any("/".join(parts[:i]) in paths_set for i in range(1, len(parts))):
+            raise Blocked("BLOCKED_POLICY", "File and directory path collision")
+    # Reject differently cased directory aliases as well as final names.
+    parents = {}
+    for name in paths:
+        parts = name.split("/")
+        for i in range(1, len(parts)):
+            parent = "/".join(parts[:i])
+            previous = parents.setdefault(parent.casefold(), parent)
+            if previous != parent:
+                raise Blocked("BLOCKED_POLICY", "Case-colliding directory paths")
 
 
 def read_remote(api, repo, ref, requests, expected=None):

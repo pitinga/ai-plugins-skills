@@ -82,127 +82,61 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
-  archive-approved-010:
-    # One-time owner-authorized historical preservation, not a general release trigger.
-    # Remove this job after verifying v0.1.0 and before merging PR #1.
-    if: ${{ github.event_name == 'pull_request' && github.repository == 'pitinga/ai-plugins-skills' && github.event.pull_request.number == 1 && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'work/github-binary-transfer-0.2.0' && github.event.pull_request.user.login == github.repository_owner }}
+
+  security:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     permissions:
-      contents: write
-    concurrency:
-      group: archive-github-upload-binary-010
-      cancel-in-progress: false
+      contents: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: 518fcaf9ff6d0b2d2ce4636a73f4fa3cf8854f5f
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.13'
-      - name: Validate the immutable 0.1.0 baseline
-        run: |
-          python tools/validate_plugins.py
-          python -m unittest discover -s plugins/github-upload-binary/skills/upload-binary/tests -v
-      - name: Build exact historical package and publish without replacement
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Install checksum-pinned scanner binaries
         shell: bash
         run: |
-          python - <<'PY'
-          import hashlib
-          import json
-          import os
-          import subprocess
-          import tempfile
-          import zipfile
-          from pathlib import Path
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/security-tools"
+          curl --fail --location --silent --show-error --retry 3 --proto '=https' --max-time 180 -o "$RUNNER_TEMP/trivy.tar.gz" https://github.com/aquasecurity/trivy/releases/download/v0.77.0/trivy_0.77.0_Linux-64bit.tar.gz
+          echo "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6  $RUNNER_TEMP/trivy.tar.gz" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/trivy.tar.gz" -C "$RUNNER_TEMP/security-tools" trivy
+          curl --fail --location --silent --show-error --retry 3 --proto '=https' --max-time 180 -o "$RUNNER_TEMP/grype.tar.gz" https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_linux_amd64.tar.gz
+          echo "f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538  $RUNNER_TEMP/grype.tar.gz" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/grype.tar.gz" -C "$RUNNER_TEMP/security-tools" grype
+          echo "$RUNNER_TEMP/security-tools" >> "$GITHUB_PATH"
+      - name: Trivy vulnerability secret and misconfiguration scan
+        run: |
+          trivy --version
+          trivy fs --scanners vuln,secret,misconfig --skip-dirs .git --severity HIGH,CRITICAL --exit-code 1 --timeout 5m --format json --output "$RUNNER_TEMP/trivy-report.json" .
+      - name: Grype vulnerability scan
+        if: ${{ !cancelled() }}
+        run: |
+          grype version
+          grype dir:. --exclude './.git/**' --fail-on high -o json > "$RUNNER_TEMP/grype-report.json"
+      - name: Retain scan evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: security-scan-reports
+          path: |
+            ${{ runner.temp }}/trivy-report.json
+            ${{ runner.temp }}/grype-report.json
+          retention-days: 7
+          if-no-files-found: error
 
-          REPO = "pitinga/ai-plugins-skills"
-          BASELINE = "518fcaf9ff6d0b2d2ce4636a73f4fa3cf8854f5f"
-          TAG = "v0.1.0"
-          ROOT = "plugins/github-upload-binary"
-          ZIP = "GitHubUploadBinary-0.1.0.zip"
-          CHECKSUM = ZIP + ".sha256"
-          MANIFEST = "GitHubUploadBinary-0.1.0-manifest.json"
-          def call(*args):
-              return subprocess.check_output(args)
-          def api(path, *args, missing=False):
-              proc = subprocess.run(["gh", "api", "repos/" + REPO + "/" + path, *args],
-                                    capture_output=True, check=False)
-              if proc.returncode:
-                  if missing and b"HTTP 404" in proc.stderr:
-                      return None
-                  raise RuntimeError("GitHub API failed for " + path)
-              return json.loads(proc.stdout)
-          def digest(data):
-              return hashlib.sha256(data).hexdigest()
-          if os.environ.get("GITHUB_REPOSITORY") != REPO or call("git","rev-parse","HEAD").decode().strip() != BASELINE:
-              raise RuntimeError("Unexpected repository or checkout")
-          if api("git/ref/heads/main")["object"]["sha"] != BASELINE:
-              raise RuntimeError("Main advanced; historical release must be reviewed again")
-          entries = {}
-          for line in call("git","ls-tree","-r","HEAD","--",ROOT).decode().splitlines():
-              info, name = line.split("\t", 1)
-              mode, kind, sha = info.split()
-              if kind != "blob" or mode not in ("100644","100755") or not name.startswith(ROOT+"/"):
-                  raise RuntimeError("Nonregular package source")
-              relative = name[len(ROOT)+1:]
-              data = call("git","show","HEAD:"+name)
-              if hashlib.sha1(("blob "+str(len(data))+"\0").encode()+data).hexdigest() != sha:
-                  raise RuntimeError("Source Git object mismatch")
-              entries[relative] = data
-          if len(entries)!=11 or json.loads(entries["plugin.json"])["version"]!="0.1.0" or json.loads(entries[".codex-plugin/plugin.json"])["version"]!="0.1.0":
-              raise RuntimeError("Historical package inventory/version mismatch")
-          if "skills/upload-binary/SKILL.md" not in entries:
-              raise RuntimeError("Missing skill")
-          with tempfile.TemporaryDirectory() as tmp:
-              out = Path(tmp)
-              with zipfile.ZipFile(out/ZIP,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
-                  for name,data in sorted(entries.items()):
-                      info = zipfile.ZipInfo("github-upload-binary/"+name,(2026,12,7,0,0,0))
-                      info.compress_type=zipfile.ZIP_DEFLATED
-                      info.external_attr=0o100644 << 16
-                      z.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
-              expected = {"github-upload-binary/"+n:d for n,d in entries.items()}
-              def verify_zip(path):
-                  with zipfile.ZipFile(path) as z:
-                      if len(z.namelist()) != len(expected) or set(z.namelist()) != set(expected) or z.testzip():
-                          raise RuntimeError("ZIP inventory or CRC mismatch")
-                      for name,data in expected.items():
-                          if z.read(name) != data:
-                              raise RuntimeError("Restored file differs: "+name)
-              verify_zip(out/ZIP)
-              zip_hash=digest((out/ZIP).read_bytes())
-              (out/CHECKSUM).write_text(zip_hash+"  "+ZIP+"\n",encoding="ascii")
-              (out/MANIFEST).write_text(json.dumps({"schema":1,"version":"0.1.0","source_commit":BASELINE,
-                  "archive":ZIP,"sha256":zip_hash,"files":[{"path":n,"bytes":len(d),"sha256":digest(d)} for n,d in sorted(entries.items())]},indent=2)+"\n",encoding="utf-8")
-              tag = api("git/ref/tags/"+TAG,missing=True)
-              if tag is None:
-                  api("git/refs","--method","POST","-f","ref=refs/tags/"+TAG,"-f","sha="+BASELINE)
-                  tag=api("git/ref/tags/"+TAG)
-              if tag["object"]["type"]!="commit" or tag["object"]["sha"]!=BASELINE:
-                  raise RuntimeError("Existing tag has wrong target; refusing to move it")
-              release=api("releases/tags/"+TAG,missing=True)
-              if release is None:
-                  subprocess.run(["gh","release","create",TAG,str(out/ZIP),str(out/CHECKSUM),str(out/MANIFEST),
-                      "--repo",REPO,"--verify-tag","--title","GitHubUploadBinary 0.1.0 — historical baseline",
-                      "--notes","Historical source preservation of the exact 0.1.0 baseline at "+BASELINE+
-                      ". ZIP, checksum and file manifest verified. This archival release preserves the imported public source, not a new production security qualification. The private account release remains independent.",
-                      "--latest=false"],check=True)
-              release=api("releases/tags/"+TAG)
-              if release.get("draft") or release.get("tag_name")!=TAG or {x["name"] for x in release["assets"]}!={ZIP,CHECKSUM,MANIFEST}:
-                  raise RuntimeError("Release metadata/asset mismatch; no overwrite permitted")
-              restore=out/"restore"
-              restore.mkdir()
-              subprocess.run(["gh","release","download",TAG,"--repo",REPO,"--dir",str(restore),"--pattern",ZIP,"--pattern",CHECKSUM,"--pattern",MANIFEST],check=True)
-              for name in (ZIP,CHECKSUM,MANIFEST):
-                  if (restore/name).read_bytes()!=(out/name).read_bytes():
-                      raise RuntimeError("Release asset differs: "+name)
-              verify_zip(restore/ZIP)
-              if api("git/ref/heads/main")["object"]["sha"]!=BASELINE:
-                  raise RuntimeError("Main moved during archival")
-              print("BASELINE_RELEASE_VERIFIED "+json.dumps({"tag":TAG,"source_commit":BASELINE,"files":len(entries),
-                  "archive_bytes":(restore/ZIP).stat().st_size,"sha256":zip_hash,"release_url":release["html_url"]}))
-          PY
+  validate-connector-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Validate reusable connector code
+        run: node --test plugins/github-upload-binary/skills/upload-binary/tests/test_connector_reference.cjs
