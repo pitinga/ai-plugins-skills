@@ -46,3 +46,6 @@ Owner approved archival v0.1.0 before v0.2.0 merge. Scoped CI job targets only 5
 
 ### Rollback gate completed; security audit
 v0.1.0 release and tag verified at original main commit. ZIP 18,903 bytes; SHA-256 bb409b7c7ebd11a7a78c23b63148f4d385f9ae6d386aa750983850d09b966bed. 15 baseline tests, 11 exact restored files and three release assets verified by CI 47972398550. One-time archive job removed. New security jobs and regression tests require actual passing evidence; request Copilot review before merge. See docs/release-audit-0.2.0.md.
+
+### Independent release review
+All eight prior CI jobs passed, including both scanners. Direct PR Copilot review not registered. Scoped read-only Copilot CLI audit job added; inspect real report and address validated blockers before merge. Baseline v0.1.0 remains preserved.

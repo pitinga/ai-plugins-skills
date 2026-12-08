@@ -39,3 +39,6 @@ Owner authorized v0.1.0 tag, archival release with installable ZIP and checksums
 
 ## Release gate checkpoint
 Steps 1–3 complete: v0.1.0 release/tag and installable ZIP verified, main unchanged, CI 47972398550 all seven jobs passed. One-time archive job removed; audit fixes and scanner/Node24 tests grouped into one commit. Review docs/release-audit-0.2.0.md, actual scan results and Copilot findings before merge. Steps 4–7 remain pending. No account update.
+
+## Independent review retry
+CI 47973867540 succeeded for all eight jobs at babeae366faa6f816ff02d253de2de6f2db289eb, including Trivy and Grype. The direct Copilot PR reviewer request did not result in a registered review or requested reviewer. Adapted the owner's established read-only Copilot CLI review workflow for this exact same-repository PR; pinned official CLI 1.0.122, Node 24, no repository-write permission, no new persistent credential. Actual nonempty report must be retrieved and triaged before merge. No release or account update.
