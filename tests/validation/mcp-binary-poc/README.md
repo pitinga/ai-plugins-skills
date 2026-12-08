@@ -15,3 +15,5 @@ Executed locally with Python 3.13.5 on 2026-12-08: 13/13 sizes, 100 KB through 5
 Next: attach a specifically authorized supported MCP server/client using the official SDK and host transport, repeat the same ascending sizes, verify host file handles and independent actual local bytes, stop at the first repeatable size failure (narrow boundary by bisection) or at 50 MB if all pass. Only after host qualification integrate authenticated immutable GitHub retrieval, enforce the measured/configured route ceiling and retain authorized fallback. Do not deploy an unauthenticated production server.
 
 References: [MCP resources](https://modelcontextprotocol.io/specification/2025-11-25/server/resources), [DevSpace #307](https://github.com/Waishnav/devspace/issues/307), [Codexify reference](https://github.com/devnoname120/codexify/blob/main/docs/REFERENCE.md), [exec-mcp](https://github.com/3011/exec-mcp). Third-party reports are not evidence of this account's capabilities.
+
+See [host qualification runbook](HOST-TEST.md) for the new linked/embedded test server and actual-file verifier. Local dual-route tests are in host_probe_results.json; actual ChatGPT test still blocked.

@@ -2,6 +2,8 @@
 
 ## 0.2.1 — unreleased
 
+- Added synthetic linked/embedded MCP host test harness; 26 local tests passed through 50 MB. Real ChatGPT host and direct GitHub transfer remain unqualified; official tunnel envelope is 10 MiB.
+
 - Hardened portable paths, raw Base64 string checks and partial-write receipts; route selection policy under development.
 - Experimental MCP stdio synthetic probe passed 13 local sizes through 50 MB. ChatGPT host materialization and direct GitHub download remain unqualified. No release or plugin update.
 
