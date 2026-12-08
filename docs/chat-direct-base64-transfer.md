@@ -1,0 +1,17 @@
+# Direct Base64 transfer in ordinary ChatGPT Chat
+
+## Verified baseline — 2026-12-08
+
+The owner requires ordinary ChatGPT Chat, not Work, Codex, local desktop executors, or an external MCP server. Prior icon creation/standardization commits exist in the Azure Pipelines repositories; the original tool traces for those uploads are not available. Do not infer their exact transport from commit history.
+
+A direct download was reproduced for the 348-byte Trivy task PNG at immutable commit af8f79707248b872d5f3f1c43d1e5b76d5ebeb34, path images/task-icon.png, repository pitinga/azure-pipelines-tasks-trivy. The GitHub connector returned explicit Base64 (not a reusable file reference); the assistant copied that small text payload to a separate Python file-writing call. The actual saved PNG was re-read in the current Chat environment: 348 bytes, SHA-256 dab992e6e53ae18e485315ac0ade8bcc448b4f1e1a85fb367f0396bd825fd849, Git blob SHA-1 2ffb71370777499356db3b7c65413111d6c38cbe. The Git blob ID matches the connector metadata. [Immutable source](https://github.com/pitinga/azure-pipelines-tasks-trivy/blob/af8f79707248b872d5f3f1c43d1e5b76d5ebeb34/images/task-icon.png).
+
+## Exact route to reproduce
+
+Download: (1) fetch_file(repository_full_name, path, ref=immutable commit, encoding="base64"); (2) check encoding and blob SHA, reject LFS pointers; (3) explicitly transfer the returned Base64 string as text to a local Python call, without regenerating bytes from a seed, source file or a description; (4) remove CR/LF only after checking raw length; strict base64.b64decode(validate=True), require canonical re-encoding and exact expected byte count; (5) verify SHA-256 and Git SHA-1 over b"blob <length>\\0" + decoded bytes; (6) exclusive write (xb), re-read actual destination and independently compare hashes. Never silently overwrite.
+
+Upload: (1) read the actual local original in Python; compute byte length, SHA-256, Git object SHA and standard Base64; (2) explicitly pass that complete Base64 text to GitHub create_blob with encoding="base64"; compare returned SHA with expected Git object ID; (3) create tree from existing tree with new fixture path and blob SHA, create commit with observed parent, move branch with expected_sha and no force; (4) fetch_file at immutable commit and verify the retrieved bytes by the download procedure above. This is the inverse of the manual Base64 bridge, not a verified reconstruction of the historical icon upload. No new credential, external service, Library staging, Actions artifact or user copy/paste is required for the small-file procedure.
+
+## Progressive qualification
+
+Begin at 512 bytes, double progressively, use independently generated binary fixtures, compare actual original and restored bytes locally, record exact hashes and immutable commit. Count a size only when both upload and download complete. Preserve results on failure. Stop at a reproducible failure or the practical limit of this Chat session, with 50 MB as an absolute test ceiling from earlier owner direction. A single message's text capacity, transcription reliability, and total context/tool budget are distinct from GitHub API limits. Do not extrapolate from repeating/compressible data or from connector-only verification. Group commits where feasible; use synthetic files only and retain the minimum evidence. Ordinary CI may run on branch changes; no workflow/artifact is used to transport files. No change to the installed plugin or release.
