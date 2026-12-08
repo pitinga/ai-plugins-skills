@@ -8,7 +8,8 @@
 - Added regression tests and an original synthetic PNG fixture for a real connector check.
 - Native Library text fallback: two supplied PNGs and six synthetic formats, exact immutable SHA-256 read-back, multi-chunk ZIP and temporary cleanup verified.
 - Package a self-contained runbook, deterministic Base64 preparation utility, regression tests and reusable connector orchestration reference. New helper tests require CI confirmation; the packaged orchestration reference has not yet been exercised end-to-end verbatim.
-- Native reverse host transport, larger Library qualification, release/assets, Git LFS and release gates remain open.
+- Verified alternative native inverse: 6/6 Git blobs downloaded via Base64 in an authorized runner, delivered via connector artifact, independently SHA-256 verified and written in ChatGPT local storage (979,256 bytes). Added reproducible inverse runbook and evidence.
+- Literal reverse Library text writing, larger native host qualification, general release/assets, Git LFS and release gates remain open.
 
 ## 0.1.0
 
