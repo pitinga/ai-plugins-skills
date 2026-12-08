@@ -30,3 +30,26 @@ jobs:
         run: python tools/validate_plugins.py
       - name: Offline unit tests
         run: python -m unittest discover -s plugins/github-upload-binary/skills/upload-binary/tests -v
+
+  qualify-binary-rest:
+    # Explicit one-cycle qualification on the owner's same-repository PR.
+    # No pull_request_target, fork execution, new secrets, or ref writes.
+    if: ${{ github.event_name == 'pull_request' && github.repository == 'pitinga/ai-plugins-skills' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'work/github-binary-transfer-0.2.0' && github.event.pull_request.user.login == github.repository_owner }}
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Qualify live Git binary REST API and download helper
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUALIFICATION_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python plugins/github-upload-binary/skills/upload-binary/tests/qualify_live.py
