@@ -6,7 +6,7 @@
 - Download and restore from immutable Git files, SHA-256 and Git blob verification, explicit pull synchronization and comparison.
 - Portable path checks, atomic no-replace publication, batch preflight and partial-failure reporting.
 - Added regression tests and an original synthetic PNG fixture for a real connector check.
-- Native ChatGPT byte bridge, release/assets, Git LFS, full live qualification and release gates remain pending.
+- Document the native private Library text fallback; exact-ID discovery and bounded pagination delivered two original PNG blobs. Immutable commit read-back is tracked in PR evidence; reverse host transport, larger/multiformat Library qualification, release/assets, Git LFS and release gates remain open.
 
 ## 0.1.0
 
