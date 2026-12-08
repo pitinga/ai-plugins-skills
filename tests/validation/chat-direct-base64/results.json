@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-08",
+  "environment": "ordinary ChatGPT Chat; explicit full Base64 text copied between local Python and authenticated GitHub connector calls",
+  "historical_baseline": {
+    "repository": "pitinga/azure-pipelines-tasks-trivy",
+    "commit": "af8f79707248b872d5f3f1c43d1e5b76d5ebeb34",
+    "path": "images/task-icon.png",
+    "bytes": 348,
+    "sha256": "dab992e6e53ae18e485315ac0ade8bcc448b4f1e1a85fb367f0396bd825fd849",
+    "git_blob_sha": "2ffb71370777499356db3b7c65413111d6c38cbe",
+    "status": "VERIFIED_CHAT_DOWNLOAD",
+    "historical_upload_transport": "unknown"
+  },
+  "rows": [
+    {
+      "bytes": 512,
+      "base64_chars": 684,
+      "sha256": "cefa893fc7e791257722910bf1087dd1d99597b8990c11d698a24deaf32ec957",
+      "git_blob_sha": "957557d58cefb44c4ad13e7d0e209df3ce8144e7",
+      "source_commit": "41ab83cc32ee7a57d77c6b0543d8ec49cce933e3",
+      "path": "tests/validation/chat-direct-base64/sample-512.bin",
+      "status": "VERIFIED_CHAT_ROUNDTRIP",
+      "upload_verified": true,
+      "download_verified": true,
+      "byte_equal": true
+    },
+    {
+      "bytes": 1024,
+      "base64_chars": 1368,
+      "sha256": "0ccb0aeb99a9ac6b0853b1afa3768f478f71e5f6df4d4f82ab57e90443f19e07",
+      "git_blob_sha": "c2efe7ad7647b1f6ddac78c2ba776466f24ac682",
+      "source_commit": "41ab83cc32ee7a57d77c6b0543d8ec49cce933e3",
+      "path": "tests/validation/chat-direct-base64/sample-1024.bin",
+      "status": "VERIFIED_CHAT_ROUNDTRIP",
+      "upload_verified": true,
+      "download_verified": true,
+      "byte_equal": true
+    },
+    {
+      "bytes": 2048,
+      "base64_chars": 2732,
+      "sha256": "58d2d42bf3240051664a7cf3dcbc89b39eed7051fbb6604360dbb75b22934afc",
+      "git_blob_sha": "3bf1e589af53aaccef3682c1389fd0a9085616c1",
+      "source_commit": "aff62c64f05db502c24deb182774699fae3d3a35",
+      "path": "tests/validation/chat-direct-base64/sample-2048.bin",
+      "status": "VERIFIED_CHAT_ROUNDTRIP",
+      "upload_verified": true,
+      "download_verified": true,
+      "byte_equal": true
+    },
+    {
+      "bytes": 4096,
+      "base64_chars": 5464,
+      "sha256": "a7f75fee90758b648e4b3661f1310c2804f0f267de237506f12fe8f0841365d6",
+      "git_blob_sha": "017d446ee052c16a3d834120ac9e4b5e73ebc89d",
+      "source_commit": "1fc01f7c6372163d5608564d8b47c221d0a1a2db",
+      "path": "tests/validation/chat-direct-base64/sample-4096.bin",
+      "status": "VERIFIED_CHAT_ROUNDTRIP",
+      "upload_verified": true,
+      "download_verified": true,
+      "byte_equal": true
+    },
+    {
+      "bytes": 8192,
+      "base64_chars": 10924,
+      "sha256": "4ba5a3128c4b14009a55fea6bc39b8c67407fee4a7531e334e3d075f0daf64e0",
+      "git_blob_sha": "e43dd9b165b937d0979411008eca3754cb378368",
+      "source_commit": "cff1eb87318339be4f7fe9ec9b9503ca7a5546e2",
+      "path": "tests/validation/chat-direct-base64/sample-8192.bin",
+      "status": "VERIFIED_CHAT_ROUNDTRIP",
+      "upload_verified": true,
+      "download_verified": true,
+      "byte_equal": true
+    }
+  ],
+  "verified_count": 5,
+  "verified_file_bytes_total": 15872,
+  "max_verified_roundtrip_bytes": 8192,
+  "first_blocked": {
+    "bytes": 16384,
+    "base64_chars": 21848,
+    "sha256": "c23d283d08de32781f4cd5cf4826ed1ca7286c37a5d88c4f98dddd98e0898f7d",
+    "git_blob_sha": "7471375447baf2b26b84e441e298a7e2e5f3db08",
+    "stage": "local original Base64 output before create_blob",
+    "observed": "output contained [... ELLIPSIZATION ...] in the middle despite END 21848 marker",
+    "status": "BLOCKED_TEXT_OUTPUT_TRUNCATED",
+    "uploaded": false,
+    "downloaded": false,
+    "repeatability_not_tested": true
+  },
+  "exact_limit_known": false,
+  "intermediate_sizes_not_tested": true,
+  "transport_actions_used": false,
+  "transport_artifacts_used": false,
+  "library_staging_used": false,
+  "custom_mcp_used": false,
+  "plugin_update": false
+}
