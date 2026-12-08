@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "transport": "native-private-library-base64",
+  "files": [
+    {
+      "name": "sample.bin",
+      "bytes": 2048,
+      "sha256": "10fc3c51a152e90e5b90319b601d92ccf37290ef53c35ff92507687d8a911a08",
+      "git_blob_sha": "e57fd5b4e8e07e39a62591e0851986e97116111c",
+      "chunks": 1,
+      "read_windows": 1
+    },
+    {
+      "name": "sample.png",
+      "bytes": 12420,
+      "sha256": "ec0bb5e6dd7bf1e59a6e2fbbb2487ced9ebbfb649262dc9df65d6960dc93f0cb",
+      "git_blob_sha": "a1963685819c3d424ea24058d89c60f03e633ac5",
+      "chunks": 1,
+      "read_windows": 2
+    },
+    {
+      "name": "sample.jpg",
+      "bytes": 61710,
+      "sha256": "e6815736483cdd5ec0d95947e7ef57d04a7f941c01b6b9ffa45b62491c3e0156",
+      "git_blob_sha": "70b453e5ad734a3d309dec3de1b99b4f81dc68ca",
+      "chunks": 1,
+      "read_windows": 6
+    },
+    {
+      "name": "sample.wav",
+      "bytes": 128044,
+      "sha256": "de518556583cafb746dd2a07b9f79afd7ff4ee4aded3438bcea70ceb96a44b36",
+      "git_blob_sha": "1f232ed34650131a6d01ebc73957cf5ac4a377a8",
+      "chunks": 1,
+      "read_windows": 11
+    },
+    {
+      "name": "sample.pdf",
+      "bytes": 140034,
+      "sha256": "b82158bdead03b46d69afcb38e21cdd627c4ccdd87daed9bdbf76a16cf682d6b",
+      "git_blob_sha": "80e1308007c8639778dabe578a5a674bd030ae40",
+      "chunks": 1,
+      "read_windows": 12
+    },
+    {
+      "name": "sample.zip",
+      "bytes": 635000,
+      "sha256": "65c1daac50f37237f84f525af369b739156ac7c79a5c7ffd7871d7e1470168b9",
+      "git_blob_sha": "0620246f2d1afa48e8537761f69c802d8a9e317c",
+      "chunks": 2,
+      "read_windows": 52
+    }
+  ]
+}
