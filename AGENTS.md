@@ -26,3 +26,7 @@ Preserve original bytes, SHA-256, repository visibility and path. Verify remote 
 
 ## Handoff
 At each completed cycle update ROADMAP.md, HANDOFF.md and affected plugin changelog, recording exact commit/PR, CI/test evidence, decisions, limitations and next actionable task. Never mark a live gate complete without evidence.
+
+## Repository documentation standard
+
+Read the root [AGENTS.md](AGENTS.md), [HANDOFF.md](HANDOFF.md) and [ROADMAP.md](ROADMAP.md) before starting. Keep durable agent instructions, verified handoff state (evidence, decisions, blockers and next action), and planned milestones/acceptance criteria separate; update affected documents in the same development cycle. Use `.agents/`, `.handoff/` and `.roadmap/` only for actual supplemental material, indexed from the corresponding root document. Preserve canonical sources, privacy, history, task IDs and existing links; migrate legacy material only after checking and updating references, scripts and workflows. Do not create empty directories or duplicate the execution queue.
