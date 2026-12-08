@@ -1,9 +1,9 @@
 ---
 name: upload-binary
-description: "Use when an agent must save, transfer, commit, recover, or verify exact binary artifacts in a GitHub repository, including generated PNGs, JPEGs, WebP, SVG, PDF, ZIP, APK, audio, video, models, screenshots, and approved design references. Diagnose unavailable byte transport rather than silently regenerate or ask the owner to do the upload."
+description: "Use for verified binary GitHub upload, download, restore, comparison and synchronization with original bytes and SHA-256. Diagnose actual host transport capabilities."
 ---
 
-# GitHubUploadBinary
+# GitHubBinaryTransfer
 
 ## Contract
 
@@ -26,3 +26,9 @@ Upload the actual original bytes, not a description, URL, preview, digest, Base6
 - [Byte transport, ChatGPT limitations, and diagnostics](references/transport.md)
 - [Examples and acceptance checklist](references/examples.md)
 - [Executable Python helper](scripts/upload_binary.py), [offline tests](tests/test_upload_binary.py)
+
+
+## Download, verify, restore and pull synchronization
+For ordinary Git files, resolve an explicit branch/tag/commit once to an immutable commit, inspect its tree and retrieve complete Base64 blobs. Check size, Git SHA and expected SHA-256; do not decode LFS pointers as the actual artifact. With an authorized local runtime, use [download_binary.py](scripts/download_binary.py). Default is a plan, not a write. `verify` is read-only; `restore` selects a historical ref; `sync-pull` adds missing files and refuses differences. For push synchronization use the existing uploader (dry run by default, review PR on apply). Never infer direction or delete/overwrite silently. Only write under an existing, trusted, authorized directory with portable relative paths. File writes are atomic without replacement, not a transaction across a batch; report partial progress. Re-read final output. Read [download reference](references/download.md).
+
+Connector-specific: prefer `fetch_file(..., encoding:"base64", ref:commitSha)` for binary paths. Generic fetch and fetch_blob can reject binary bytes as UTF-8. A GitHub response containing Base64 is not automatically a file in the ChatGPT sandbox. Use a documented, authorized write bridge or a runtime holding both capabilities. Report BLOCKED_TRANSPORT when absent. Do not move large Base64 through model tokens. The small synthetic integration fixture is not evidence of a native file bridge.

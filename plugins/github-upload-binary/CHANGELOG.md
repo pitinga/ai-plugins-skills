@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — candidate
+
+- Display name GitHubBinaryTransfer; stable package ID preserved.
+- Download and restore from immutable Git files, SHA-256 and Git blob verification, explicit pull synchronization and comparison.
+- Portable path checks, atomic no-replace publication, batch preflight and partial-failure reporting.
+- Added regression tests and an original synthetic PNG fixture for a real connector check.
+- Native ChatGPT byte bridge, release/assets, Git LFS, full live qualification and release gates remain pending.
+
 ## 0.1.0
 
 - Original upload workflow, integrity verification, guarded Git commits and Python CLI helper.

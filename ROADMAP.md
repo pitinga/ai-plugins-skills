@@ -6,7 +6,7 @@
 - Live ChatGPT-to-GitHub byte transport: OPEN, blocking qualification.
 - CI evidence, security scanning, release packaging and Copilot review: OPEN.
 
-## 0.2.0 — GitHubBinaryTransfer (planned)
+## 0.2.0 — GitHubBinaryTransfer (candidate)
 | ID | Priority | Scope | Acceptance |
 | --- | --- | --- | --- |
 | BT-01 | P0 | Host file transport discovery and proof | Original bytes available in the same authorized execution context as GitHub API. Real synthetic binary upload and read-back match exactly; no public staging or credentials in chat. |
@@ -18,4 +18,4 @@
 | BT-07 | P0 | Plugin identity migration | Review existing account plugin identity and host rename constraints. Preserve 0.1.0 and avoid duplicate plugins; use GitHubBinaryTransfer display name and compatible packaging. |
 | BT-08 | P0 | Qualification and release gates | CI on Windows and Linux, manifest validation, Trivy/Grype, Copilot review, live upload/download evidence and authorized release. |
 
-No phase is complete on the basis of a mock alone. Live qualification must exercise actual bytes and the intended runtime. Release independent versions; no automatic public directory submission. Add standalone skills only when a real reusable workflow exists.
+Candidate checkpoint: BT-02 and BT-04 ordinary Git implementation, BT-03 offline round-trip coverage (partial), BT-05 safe add-only pull/push sync (partial), and BT-07 display name with stable package identifier implemented in source. BT-01 native attachment bridge remains P0: Files read returns an opaque image reference, not original Base64; container lacks authenticated gh and network DNS. Synthetic PNG blob creation succeeded with independently computed object ID; generic read routes rejected binary as UTF-8. Explicit Base64 path read-back must be verified on candidate ref. BT-06 and BT-08 remain open. CI and account update/release require evidence. No phase is complete on the basis of a mock alone. Live qualification must exercise actual bytes and the intended runtime. Release independent versions; no automatic public directory submission. Add standalone skills only when a real reusable workflow exists.

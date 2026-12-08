@@ -1,5 +1,11 @@
-# GitHubUploadBinary 0.1.0
+# GitHubBinaryTransfer — 0.2.0 candidate
 
-Private skill-based plugin for preservation of arbitrary repository file bytes. The name is intentionally not restricted to PNG or images. It supplies the complete GitHub connector workflow, an executable Python 3.10+ / authenticated GitHub CLI helper, tests and acceptance criteria. No custom cloud endpoint, new GitHub OAuth grant or automatic ChatGPT file bridge is deployed by this package. Reuse the connected GitHub plugin when both bytes and connector are accessible in the same supported runtime. Local execution requires access to source files and a configured `gh` CLI. No external Python packages required.
+Successor to GitHubUploadBinary. The stable package ID remains github-upload-binary to preserve compatibility. The source includes the original upload helper and a download/verify/restore/sync-pull helper for regular Git files. Both require an authorized runtime with actual bytes and authenticated GitHub CLI or a supported connector byte bridge. No custom server or native ChatGPT attachment bridge is deployed.
 
-See `skills/upload-binary/SKILL.md` and its references. Run tests with `python -m unittest discover -s skills/upload-binary/tests -v`. All uploads must be user-authorized and verified against the committed original bytes; no implicit publish/merge. No user project files or credentials are included.
+Read [the skill](skills/upload-binary/SKILL.md), [download instructions](skills/upload-binary/references/download.md) and [transport limitations](skills/upload-binary/references/transport.md).
+
+```sh
+python -m unittest discover -s skills/upload-binary/tests -v
+```
+
+No private account plugin update, GitHub Release or directory publication is implied by the candidate source. Live qualification of ChatGPT attachment transfer is still open.
