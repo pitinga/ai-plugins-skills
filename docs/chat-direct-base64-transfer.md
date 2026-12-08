@@ -74,3 +74,6 @@ def restore(copied, expected_size, expected_sha256, expected_git_sha, destinatio
 ## Chunked variant
 
 See [the 8 KiB PNG experiments](../tests/validation/chat-chunked-png/README.md). The single-message truncation is not the same as an overall transfer limit. 4,096- and 8,193-byte actual Chat round-trips passed; 50 MB local loopback only. Larger live sizes remain unqualified.
+
+## Accepted target: 5 MB ordinary Chat direct transfer
+Owner-approved ADR: docs/adr-chat-hybrid-transfer-0.2.1.md. Single block through 8,192 bytes, chunked through 5,000,000 bytes inclusive, established 0.2.0 fallback above that within supported limits; fail closed on integrity/auth/policy errors. 50 MB direct host gate superseded, retained as local algorithm evidence. Automatic direct transfer is not yet qualified; latest real PNG round-trip is 8,193 bytes. Complete staged live sweep through 5 MB and verify routing boundaries before release. No change to installed plugin or release.
