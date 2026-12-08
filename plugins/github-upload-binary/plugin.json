@@ -3,7 +3,7 @@
   "author": {
     "name": "Abner N.P."
   },
-  "description": "Preserve original binary artifacts in GitHub repositories with byte-for-byte verification, safe commits and explicit transport diagnostics.",
+  "description": "Verified upload, download, restore and comparison of binary Git files, with explicit transport diagnostics.",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -17,10 +17,10 @@
           "Diagnose binary transfer between ChatGPT and GitHub without asking me to upload the files manually."
         ],
         "developerName": "Abner N.P.",
-        "displayName": "GitHubUploadBinary",
+        "displayName": "GitHubBinaryTransfer",
         "logo": "./assets/logo.svg",
-        "longDescription": "A reusable upload and verification workflow for images, ZIPs, PDFs, audio, video and other binary files. Uses an authorized GitHub connection or a Python 3 and GitHub CLI execution environment. Includes transport preflight, a batch uploader, safety checks and offline tests. Does not grant filesystem or connector permissions by itself.",
-        "shortDescription": "Verified binary Git uploads"
+        "longDescription": "Bidirectional binary Git file workflow with SHA-256 verification, safe batch upload, download, restore and comparison. Requires an authorized byte transport; does not deploy a ChatGPT file bridge.",
+        "shortDescription": "Verified Git binary transfer"
       }
     }
   },
@@ -35,5 +35,5 @@
     "artifact"
   ],
   "name": "github-upload-binary",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

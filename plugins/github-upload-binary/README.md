@@ -1,5 +1,11 @@
-# GitHubUploadBinary 0.1.0
+# GitHubBinaryTransfer — 0.2.0
 
-Private skill-based plugin for preservation of arbitrary repository file bytes. The name is intentionally not restricted to PNG or images. It supplies the complete GitHub connector workflow, an executable Python 3.10+ / authenticated GitHub CLI helper, tests and acceptance criteria. No custom cloud endpoint, new GitHub OAuth grant or automatic ChatGPT file bridge is deployed by this package. Reuse the connected GitHub plugin when both bytes and connector are accessible in the same supported runtime. Local execution requires access to source files and a configured `gh` CLI. No external Python packages required.
+Successor to GitHubUploadBinary. The stable package ID remains github-upload-binary to preserve compatibility. The source includes the original upload helper and a download/verify/restore/sync-pull helper for regular Git files. Both require an authorized runtime with actual bytes and authenticated GitHub CLI or a supported connector byte bridge. No custom server is deployed. A native private Library text staging workflow has been validated for upload and is included as agent instructions and reusable helper/reference code.
 
-See `skills/upload-binary/SKILL.md` and its references. Run tests with `python -m unittest discover -s skills/upload-binary/tests -v`. All uploads must be user-authorized and verified against the committed original bytes; no implicit publish/merge. No user project files or credentials are included.
+Read [the skill](skills/upload-binary/SKILL.md), [download instructions](skills/upload-binary/references/download.md), [native download runbook](skills/upload-binary/references/native-download-runbook.md), [transport limitations](skills/upload-binary/references/transport.md), and the [self-contained native Library upload runbook](skills/upload-binary/references/library-upload-runbook.md).
+
+```sh
+python -m unittest discover -s skills/upload-binary/tests -v
+```
+
+Native upload and the alternative artifact-based inverse download have verified end-to-end multiformat evidence. This release has three disclosed, unresolved findings (two HIGH and one MEDIUM), accepted for 0.2.0 only and scheduled for 0.2.1. Read [known issues and mandatory operational restrictions](skills/upload-binary/references/known-issues-0.2.0.md) before use. Larger native host sizes, literal reverse Library text writing and arbitrary repository qualification remain open. A GitHub release does not imply public directory publication or account installation.

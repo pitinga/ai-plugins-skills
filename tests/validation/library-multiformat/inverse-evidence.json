@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "source_commit": "72f6918553ed1b27e469d3d6a3eb36b251a38b78",
+  "source_manifest": "tests/validation/library-multiformat/manifest.json",
+  "workflow_commit": "fd52b4bae789b3f41ac786ca4b030d6b5185c538",
+  "run_id": 47968861133,
+  "job_id": 147149503062,
+  "artifact": {
+    "id": 16127317181,
+    "name": "binary-transfer-inverse-qualification",
+    "bytes": 826602,
+    "sha256": "ce101425275880fe38c31ced628c64b8e4f8beeea3a24db9c72e18f6f8203752",
+    "retention_days": 1
+  },
+  "local_validation": {
+    "files_verified": 6,
+    "bytes_verified": 979256,
+    "archive_digest_matched": true,
+    "zip_crc_valid": true,
+    "exact_member_allowlist": true,
+    "git_blob_ids_matched": true,
+    "sha256_matched": true,
+    "post_write_sha256_matched": true,
+    "status": "VERIFIED_LOCAL",
+    "transport": "GitHub REST Base64 -> verified Actions runner files -> authenticated artifact ZIP handoff -> ChatGPT local files",
+    "literal_inverse_library_text_route_tested": false
+  }
+}

@@ -6,8 +6,8 @@ Public monorepo of reusable AI-agent plugins, independent skills, and supporting
 
 | Plugin | Version | Scope | Status |
 | --- | --- | --- | --- |
-| [GitHubUploadBinary](plugins/github-upload-binary/README.md) | 0.1.0 | Verified binary upload | Initial source baseline; live host transfer not yet qualified |
-| GitHubBinaryTransfer | 0.2.0 (planned) | Upload, download and verification | See [roadmap](ROADMAP.md); successor to GitHubUploadBinary |
+| GitHubUploadBinary | 0.1.0 | Verified binary upload | Initial source baseline; live host transfer not yet qualified |
+| [GitHubBinaryTransfer](plugins/github-upload-binary/README.md) | 0.2.0 candidate | Upload, download, verification, restore and safe sync | See [roadmap](ROADMAP.md); host qualification pending |
 
 The current plugin includes a Python 3.10+ GitHub CLI helper and offline tests. It does not deploy a server or create a ChatGPT file bridge. No additional Python dependencies are required.
 
