@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 — unreleased
+
+- Hardened portable paths, raw Base64 string checks and partial-write receipts; route selection policy under development.
+- Experimental MCP stdio synthetic probe passed 13 local sizes through 50 MB. ChatGPT host materialization and direct GitHub download remain unqualified. No release or plugin update.
+
 ## 0.2.0 — 2026-12-08
 
 - Display name GitHubBinaryTransfer; stable package ID preserved.
