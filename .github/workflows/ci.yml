@@ -53,3 +53,31 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           QUALIFICATION_HEAD: ${{ github.event.pull_request.head.sha }}
         run: python plugins/github-upload-binary/skills/upload-binary/tests/qualify_live.py
+
+  qualify-native-inverse:
+    # This owner-scoped test uses only known public synthetic fixtures.
+    # No write token, external staging service, or ref mutation.
+    if: ${{ github.event_name == 'pull_request' && github.repository == 'pitinga/ai-plugins-skills' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'work/github-binary-transfer-0.2.0' && github.event.pull_request.user.login == github.repository_owner }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Decode and verify all six immutable binary files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python plugins/github-upload-binary/skills/upload-binary/tests/qualify_inverse.py
+      - name: Package verified inverse test files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: binary-transfer-inverse-qualification
+          path: inverse-qualification-output/
+          retention-days: 1
+          if-no-files-found: error

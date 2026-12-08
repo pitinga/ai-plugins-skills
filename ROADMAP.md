@@ -34,3 +34,6 @@ Six synthetic formats BIN/PNG/JPG/WAV/PDF/ZIP (979256 bytes) passed private Libr
 
 ### Reproducibility package
 Prior native multiformat candidate CI 47967130566 passed. All 6/6 immutable read-backs and 7/7 temporary staging cleanup operations passed at 72f6918553ed1b27e469d3d6a3eb36b251a38b78. BT-01 native upload proven in the tested host; new self-contained runbook, local preparation script, unit tests and connector reference code packaged under the existing plugin ID. Run candidate CI and qualify the exact reusable code in the host. BT-03 larger native Library sizes and reverse local transfer remain open. No release or account update.
+
+### Native inverse qualification attempt
+Prior reusable preparation package CI passed (47968182475). Direct raw GitHub download unavailable in current local environment. Test existing authenticated GitHub connector artifact download and authorized file materialization: read-only owner PR job retrieves six known synthetic fixtures at immutable commit 72f6918553ed1b27e469d3d6a3eb36b251a38b78 using Base64/verified download helper, uploads a one-day artifact. Confirm local ChatGPT file bytes independently before closing BT-03. Separate from direct inverse private Library text staging; no account update/release.
