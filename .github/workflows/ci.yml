@@ -142,9 +142,9 @@ jobs:
         run: node --test plugins/github-upload-binary/skills/upload-binary/tests/test_connector_reference.cjs
 
   copilot-release-review:
-    # Authorized independent review of the owner's candidate. No fork,
+    # Manually authorized independent review. No fork,
     # pull_request_target, repository writes, or persistent credential changes.
-    if: ${{ github.event_name == 'pull_request' && github.repository == 'pitinga/ai-plugins-skills' && github.event.pull_request.number == 1 && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'work/github-binary-transfer-0.2.0' && github.event.pull_request.user.login == github.repository_owner }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'pitinga/ai-plugins-skills' && github.actor == github.repository_owner }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -153,7 +153,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -165,7 +165,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           COPILOT_HOME: ${{ runner.temp }}/copilot-review-home
-          REVIEW_SOURCE: ${{ github.event.pull_request.head.sha }}
+          REVIEW_SOURCE: ${{ github.sha }}
         shell: bash
         run: |
           set -euo pipefail
@@ -202,3 +202,54 @@ jobs:
           path: ${{ runner.temp }}/review-result/
           retention-days: 7
           if-no-files-found: error
+
+  package-020:
+    # One explicitly approved version; package exactly the candidate or merged commit.
+    if: ${{ github.repository == 'pitinga/ai-plugins-skills' && ((github.event_name == 'pull_request' && github.event.pull_request.number == 1 && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'work/github-binary-transfer-0.2.0' && github.event.pull_request.user.login == github.repository_owner) || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '518fcaf9ff6d0b2d2ce4636a73f4fa3cf8854f5f')) }}
+    needs: [validate, security, validate-connector-reference]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Build and verify exact release package
+        run: python tools/release_020.py build "$RUNNER_TEMP/release-020"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: release-package-0.2.0
+          path: ${{ runner.temp }}/release-020/
+          retention-days: 7
+          if-no-files-found: error
+
+  publish-020:
+    # Not a generic automatic release. Only the approved PR #1 main transition.
+    if: ${{ github.event_name == 'push' && github.repository == 'pitinga/ai-plugins-skills' && github.ref == 'refs/heads/main' && github.event.before == '518fcaf9ff6d0b2d2ce4636a73f4fa3cf8854f5f' }}
+    needs: package-020
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: release-package-0.2.0
+          path: ${{ runner.temp }}/release-020
+      - name: Publish and independently restore release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release_020.py publish "$RUNNER_TEMP/release-020"

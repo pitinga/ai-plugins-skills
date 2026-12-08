@@ -13,8 +13,8 @@
         "category": "Productivity",
         "composerIcon": "./assets/logo.svg",
         "defaultPrompt": [
-          "Transfer original binary files to or from GitHub and verify their integrity.",
-          "Recover approved artifacts from an immutable Git commit."
+          "Upload the original approved binary artifacts to their GitHub repository and verify their SHA-256 hashes.",
+          "Diagnose binary transfer between ChatGPT and GitHub without asking me to upload the files manually."
         ],
         "developerName": "Abner N.P.",
         "displayName": "GitHubBinaryTransfer",

@@ -5,6 +5,10 @@ description: "Use for verified binary GitHub upload, download, restore, comparis
 
 # GitHubBinaryTransfer
 
+## 0.2.0 release restrictions
+
+Read [known issues and interim restrictions](references/known-issues-0.2.0.md) before any transfer. Independently validate portable destination paths and existing tree aliases; use trusted GitHub data and a response-bounded transport; inspect all target paths after partial failure. These are required operational mitigations, not resolved code defects. Stop if the restrictions cannot be met.
+
 ## Contract
 
 Upload the actual original bytes, not a description, URL, preview, digest, Base64 text committed as a file, or regenerated equivalent. The Git blob format is type-agnostic. This skill does not create a file bridge or grant filesystem access: execution requires an authorized tool that can obtain the real bytes and transmit them to GitHub. Never claim a successful upload without verification.

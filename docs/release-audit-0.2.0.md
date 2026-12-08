@@ -17,3 +17,6 @@ Reviewed the uploader, downloader, Library preparation, JS connector template, m
 - Remaining security gates: actual scanner completion and review of findings, Copilot review request and disposition, all CI at final exact HEAD. Native larger sizes and arbitrary private repository support remain unqualified, and must not be represented as complete.
 
 No merge, new release or account plugin update in this checkpoint.
+
+## Owner-authorized 0.2.0 risk acceptance
+Independent Copilot review completed (run 47974818379, job 147169504273, reviewed commit 3b45ea7aaecdd359d8853fd75ab5195ba32bf62d). All nine jobs passed. The report identifies two HIGH findings (Windows upload paths, unbounded raw Base64 processing) and one MEDIUM finding (partial-write receipt). The owner directed release 0.2.0 with these disclosed issues and remediation in 0.2.1. The risks are not fixed or dismissed. Operational restrictions are in the package; remediation and regression criteria are in docs/roadmap-0.2.1.md. This exception applies only to these three issues in 0.2.0. No application/helper code changed in this release-preparation commit. Package and release workflow must pass CI at final HEAD and on main. Previous Copilot review is retained in history; repeat reviews are manual to avoid unnecessary runs.

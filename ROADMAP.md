@@ -49,3 +49,8 @@ v0.1.0 release and tag verified at original main commit. ZIP 18,903 bytes; SHA-2
 
 ### Independent release review
 All eight prior CI jobs passed, including both scanners. Direct PR Copilot review not registered. Scoped read-only Copilot CLI audit job added; inspect real report and address validated blockers before merge. Baseline v0.1.0 remains preserved.
+
+## Owner-authorized 0.2.0 risk acceptance
+Independent Copilot review completed (run 47974818379, job 147169504273, reviewed commit 3b45ea7aaecdd359d8853fd75ab5195ba32bf62d). All nine jobs passed. The report identifies two HIGH findings (Windows upload paths, unbounded raw Base64 processing) and one MEDIUM finding (partial-write receipt). The owner directed release 0.2.0 with these disclosed issues and remediation in 0.2.1. The risks are not fixed or dismissed. Operational restrictions are in the package; remediation and regression criteria are in docs/roadmap-0.2.1.md. This exception applies only to these three issues in 0.2.0. No application/helper code changed in this release-preparation commit. Package and release workflow must pass CI at final HEAD and on main. Previous Copilot review is retained in history; repeat reviews are manual to avoid unnecessary runs.
+
+Next development cycle: [0.2.1 remediation plan](docs/roadmap-0.2.1.md). Release candidate finalization must verify tag, GitHub release and private account update separately.
