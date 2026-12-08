@@ -2,6 +2,8 @@
 
 ## 0.2.1 — unreleased
 
+- Actual two-block 16 KiB compressible PNG round-trip and 2 MB connector-only read; automatic host bridge still blocked. Enforce the configured direct target in route selection; six isolated policy tests passed.
+
 - Accepted 5 MB direct ordinary-Chat qualification target; 8 KiB blocks and 0.2.0 fallback above target. Not yet live-qualified.
 
 - Experimental 8 KiB PNG chunk strategy: 16 local loopback sizes through 50 MB; actual ordinary-Chat GitHub round-trip at 4,096 and 8,193 bytes. Larger live transfer and automatic receiver remain unqualified.

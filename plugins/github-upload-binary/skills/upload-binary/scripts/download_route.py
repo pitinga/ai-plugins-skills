@@ -21,7 +21,7 @@ def select_route(size, *, direct_available, qualified_bytes=None,
     if prior_status not in (None, "BLOCKED_TRANSPORT", "BLOCKED_SIZE"):
         raise Blocked(prior_status, "Unsafe to retry via another transport")
     if (prior_status is None and direct_available is True
-            and qualified_bytes is not None and size <= qualified_bytes):
+            and qualified_bytes is not None and size <= min(qualified_bytes, direct_target)):
         return "DIRECT"
     if fallback_authorized is True:
         return "ACTIONS_FALLBACK"

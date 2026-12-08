@@ -20,7 +20,16 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(select_route(5000001, direct_available=True,
                          qualified_bytes=5000000, fallback_authorized=True), "ACTIONS_FALLBACK")
         self.assertEqual(select_route(10000000, direct_available=True,
-                         qualified_bytes=10000000), "DIRECT")
+                         qualified_bytes=10000000, fallback_authorized=True), "ACTIONS_FALLBACK")
+        self.assertEqual(select_route(10000000, direct_available=True,
+                         qualified_bytes=10000000, direct_target=10000000), "DIRECT")
+
+    def test_lower_target_or_qualification_wins(self):
+        for target, qualified in ((8192, 5000000), (5000000, 8192)):
+            self.assertEqual(select_route(8192, direct_available=True, direct_target=target,
+                             qualified_bytes=qualified), "DIRECT")
+            self.assertEqual(select_route(8193, direct_available=True, direct_target=target,
+                             qualified_bytes=qualified, fallback_authorized=True), "ACTIONS_FALLBACK")
 
     def test_fallback_requires_authorization(self):
         with self.assertRaises(Blocked):
