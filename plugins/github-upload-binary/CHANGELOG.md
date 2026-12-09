@@ -2,6 +2,8 @@
 
 ## 0.2.1 — unreleased
 
+- Experimental 5 MB public hybrid round trip passed original byte equality via recovered Page bridge, split Git blobs, isolated Actions assembly and artifact handoff. Direct 5 MB ranged connector read passed; direct-only local delivery and production cutoff remain unqualified.
+
 - Exact candidate CI passed six applicable jobs; read-only reconciliation returned 404 for previously failed 3.2/4/5 MB blobs. Native bridge still unavailable; no threshold increase.
 
 - Connector-only new PNG verified through 3 MB immutable read-back; 3.1 MB blob creation succeeded, 3.2–5 MB failed at final create_blob. Proposed native file-reference bridge; direct ordinary-Chat 5 MB remains blocked. No production threshold increase.
