@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-09",
+  "status": "BLOCKED_TRANSPORT",
+  "environment": "ordinary Chat; connector orchestration and separate local Python runtime",
+  "target_bytes": 5000000,
+  "block_bytes": 8192,
+  "prior_live": {
+    "high_entropy_roundtrip": 8193,
+    "compressible_roundtrip": 16384
+  },
+  "tests": [
+    {
+      "bytes": 635000,
+      "blocks": 78,
+      "source_repo": "pitinga/ai-plugins-skills",
+      "source_commit": "72f6918553ed1b27e469d3d6a3eb36b251a38b78",
+      "source_path": "tests/validation/library-multiformat/sample.zip",
+      "git_blob_sha": "0620246f2d1afa48e8537761f69c802d8a9e317c",
+      "connector_read_and_reassembly": "PASS",
+      "create_blob": "PASS_IDEMPOTENT",
+      "local_written": false
+    },
+    {
+      "bytes": 2000007,
+      "blocks": 245,
+      "source_repo": "pitinga/game-retro-arcade-mobile",
+      "source_commit": "903e4fc0c37ef5fb22372549a550f5a3cad84438",
+      "source_path": "docs/visual-targets/G01/R1/R1-V01-V14-approved.png",
+      "git_blob_sha": "17845353f35d78190e448245f69785af969ecab1",
+      "connector_read_and_reassembly": "PASS",
+      "create_blob": "PASS_IDEMPOTENT",
+      "local_written": false
+    },
+    {
+      "bytes": 2243185,
+      "blocks": 274,
+      "source_repo": "pitinga/game-retro-arcade-mobile",
+      "source_commit": "903e4fc0c37ef5fb22372549a550f5a3cad84438",
+      "source_path": "docs/visual-targets/G01/R1/R1-Proposta-Visual-Unica-Corrigida.png",
+      "git_blob_sha": "d4cf269d2ddab10510820a52475efe9ee9e00431",
+      "connector_read_and_reassembly": "PASS",
+      "create_blob": "PASS_IDEMPOTENT",
+      "local_written": false
+    },
+    {
+      "bytes": 3000000,
+      "blocks": 367,
+      "base64_chars": 4000000,
+      "expected_sha256": "4eb8f022cd4af5be7ef2426b0f062a09d50cf53a7cf5b807ba0a11b4470366c0",
+      "git_blob_sha": "e4ae607604816b10e004060fd92eceb099f1a4fb",
+      "connector_reassembly": "PASS",
+      "create_blob": "PASS_NEW",
+      "immutable_readback": "PASS_BYTE_EQUAL",
+      "candidate_commit": "c40b1630b5da0c2dcf7dffa765f932e04ab8e9ed",
+      "path": "tests/validation/chat-chunked-png/sample-3000000-connector.png",
+      "branch_updated": false,
+      "local_written": false
+    },
+    {
+      "bytes": 3100000,
+      "base64_chars": 4133336,
+      "expected_sha256": "f1e3d235eda47c867b525ebd62446abb03dd2e955d7f3806c88c5f9ef22b6131",
+      "git_blob_sha": "24cacd12429eb3010839a27bd628f77c7f093516",
+      "create_blob": "PASS_NEW",
+      "immutable_readback": "NOT_TESTED",
+      "local_written": false
+    },
+    {
+      "bytes": 3200000,
+      "base64_chars": 4266668,
+      "expected_sha256": "fbdb0ea4ee7cab5a9e1f68c44c0583602e3beab7e76693737d5e4cd7a2b9ec1a",
+      "git_blob_sha": "0957213f20d2807fa91fd2b91d4f5d3f3a257057",
+      "create_blob": "BLOCKED_HTTP2",
+      "local_written": false
+    },
+    {
+      "bytes": 4000000,
+      "blocks": 489,
+      "base64_chars": 5333336,
+      "expected_sha256": "e100506b78f2ad6a39fe9d6dc69102f8a588e73a19de54cc3560c5ec02078a53",
+      "git_blob_sha": "158ded0350144171242d9e24abae741c430ccf78",
+      "connector_reassembly": "PASS",
+      "create_blob": "BLOCKED_HTTP2",
+      "local_written": false
+    },
+    {
+      "bytes": 5000000,
+      "blocks": 611,
+      "last_block": 2880,
+      "base64_chars": 6666668,
+      "expected_sha256": "0729a2f5b42ae2ac226694bc5fcadd9394ed7079a05befb6bd0e0c8f1d0fd376",
+      "git_blob_sha": "091828d9472728edbd49c9d93ef0bfbaa738442a",
+      "connector_reassembly": "PASS",
+      "create_blob": "BLOCKED_HTTP2",
+      "local_written": false
+    }
+  ],
+  "error": "h2 protocol error: error reading a body from connection",
+  "failed_write_side_effect": "unknown; no blind retry or branch publication",
+  "observed_boundary": {
+    "largest_create_blob_verified": 3100000,
+    "largest_new_immutable_connector_roundtrip": 3000000,
+    "smallest_create_blob_blocked": 3200000,
+    "exact_limit_known": false,
+    "possible_serialized_message_limit_bytes": 4194304,
+    "possible_limit_confirmed": false
+  },
+  "bridge": {
+    "github_fetch_file": "text Base64 only; no file_uri",
+    "github_create_blob": "single content string only; no source file ref",
+    "download_user_content": "native file references for eligible user attachments only",
+    "download_workflow_artifact": "native file references for authorized workflow artifacts",
+    "files_materialize": "requires actual visible file reference, cannot accept raw bytes",
+    "files_manage_library": "copies actual file/path, no inline binary writer",
+    "local_dns": "FAILED",
+    "local_gh": "NOT_INSTALLED",
+    "raw_url_web_open": "FAILED",
+    "container_download": "BLOCKED_URL_NOT_WEB_VIEWED"
+  },
+  "source_note": "New synthetic PNGs were generated within the connector execution. Independent Python implementation validated PNG and computed expected hashes. They are not original local files transferred to GitHub; no regenerated data used as evidence of a local download.",
+  "actions_transport": false,
+  "library_staging": false,
+  "custom_mcp": false,
+  "branch_binary_fixtures_added": false,
+  "unreferenced_objects": "3 MB candidate commit and confirmed 3.1 MB blob not published on a branch; failed calls may also have side effects; no deletion API, eventual GC not guaranteed",
+  "host_direct_5mb_qualified": false,
+  "installed_plugin_changed": false
+}

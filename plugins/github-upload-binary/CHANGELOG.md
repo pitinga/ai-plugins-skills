@@ -2,6 +2,8 @@
 
 ## 0.2.1 — unreleased
 
+- Connector-only new PNG verified through 3 MB immutable read-back; 3.1 MB blob creation succeeded, 3.2–5 MB failed at final create_blob. Proposed native file-reference bridge; direct ordinary-Chat 5 MB remains blocked. No production threshold increase.
+
 - Actual two-block 16 KiB compressible PNG round-trip and 2 MB connector-only read; automatic host bridge still blocked. Enforce the configured direct target in route selection; six isolated policy tests passed.
 
 - Accepted 5 MB direct ordinary-Chat qualification target; 8 KiB blocks and 0.2.0 fallback above target. Not yet live-qualified.
