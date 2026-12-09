@@ -2,6 +2,8 @@
 
 ## 0.2.1 — unreleased
 
+- Exact candidate CI passed six applicable jobs; read-only reconciliation returned 404 for previously failed 3.2/4/5 MB blobs. Native bridge still unavailable; no threshold increase.
+
 - Connector-only new PNG verified through 3 MB immutable read-back; 3.1 MB blob creation succeeded, 3.2–5 MB failed at final create_blob. Proposed native file-reference bridge; direct ordinary-Chat 5 MB remains blocked. No production threshold increase.
 
 - Actual two-block 16 KiB compressible PNG round-trip and 2 MB connector-only read; automatic host bridge still blocked. Enforce the configured direct target in route selection; six isolated policy tests passed.
