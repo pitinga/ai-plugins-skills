@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.2.1 — unreleased
+
+- Experimental 5 MB public hybrid round trip passed original byte equality via recovered Page bridge, split Git blobs, isolated Actions assembly and artifact handoff. Direct 5 MB ranged connector read passed; direct-only local delivery and production cutoff remain unqualified.
+
+- Exact candidate CI passed six applicable jobs; read-only reconciliation returned 404 for previously failed 3.2/4/5 MB blobs. Native bridge still unavailable; no threshold increase.
+
+- Connector-only new PNG verified through 3 MB immutable read-back; 3.1 MB blob creation succeeded, 3.2–5 MB failed at final create_blob. Proposed native file-reference bridge; direct ordinary-Chat 5 MB remains blocked. No production threshold increase.
+
+- Actual two-block 16 KiB compressible PNG round-trip and 2 MB connector-only read; automatic host bridge still blocked. Enforce the configured direct target in route selection; six isolated policy tests passed.
+
+- Accepted 5 MB direct ordinary-Chat qualification target; 8 KiB blocks and 0.2.0 fallback above target. Not yet live-qualified.
+
+- Experimental 8 KiB PNG chunk strategy: 16 local loopback sizes through 50 MB; actual ordinary-Chat GitHub round-trip at 4,096 and 8,193 bytes. Larger live transfer and automatic receiver remain unqualified.
+
+- Documented and live-tested direct Base64 text transfer in ordinary Chat: five full round-trips through 8 KiB, 16 KiB probe blocked by local output truncation. No universal maximum established.
+
+- Added synthetic linked/embedded MCP host test harness; 26 local tests passed through 50 MB. Real ChatGPT host and direct GitHub transfer remain unqualified; official tunnel envelope is 10 MiB.
+
+- Hardened portable paths, raw Base64 string checks and partial-write receipts; route selection policy under development.
+- Experimental MCP stdio synthetic probe passed 13 local sizes through 50 MB. ChatGPT host materialization and direct GitHub download remain unqualified. No release or plugin update.
+
 ## 0.2.0 — 2026-12-08
 
 - Display name GitHubBinaryTransfer; stable package ID preserved.

@@ -73,7 +73,12 @@ async function verifyCommittedPath({fetchFile,repo,path,commit,manifest}){
   if(!/^[a-f0-9]{40}$/.test(commit))throw Error("Immutable commit required");
   const {result:r}=await fetchFile({repository_full_name:repo,path,ref:commit,encoding:"base64"});
   if(r.encoding!=="base64"||r.sha!==manifest.git_blob_sha||r.git_lfs_pointer)throw Error("Blob metadata mismatch");
-  const bytes=decodeBase64(r.content.replace(/[\r\n\t ]/g,"")),hash=sha256(bytes);
+  if(!Number.isSafeInteger(manifest.bytes)||manifest.bytes<0||manifest.bytes>25*1024*1024)throw Error("Invalid expected size");
+  const chars=4*Math.ceil(manifest.bytes/3),maxRaw=chars+2*(Math.ceil(chars/60)+1);
+  if(typeof r.content!=="string"||r.content.length>maxRaw)throw Error("Raw Base64 response exceeds size bound");
+  const encoded=r.content.replace(/[\r\n]/g,"");
+  if(encoded.length!==chars)throw Error("Encoded length mismatch");
+  const bytes=decodeBase64(encoded),hash=sha256(bytes);
   if(bytes.length!==manifest.bytes||hash!==manifest.sha256)throw Error("Read-back checksum mismatch");
   return {status:"PATH_VERIFIED",path,commit,bytes:bytes.length,sha256:hash,git_blob_sha:r.sha};
 }

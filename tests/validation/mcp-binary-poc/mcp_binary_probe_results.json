@@ -1,0 +1,120 @@
+{
+  "protocol": "2025-11-25",
+  "transport": "MCP JSON-RPC stdio / separate subprocess",
+  "test_ceiling_bytes": 50000000,
+  "max_verified_bytes": 50000000,
+  "tested": [
+    {
+      "bytes": 100000,
+      "wire_bytes": 133490,
+      "sha256": "f285719e67f387ab771a57b89686687ab0642e51e01b4f9473a1299a350bf928",
+      "git_blob_sha": "2e22c8d36389948ce58e36697e0667a473b30911",
+      "seconds": 0.005,
+      "status": "VERIFIED_LOCAL_TEST_CLIENT"
+    },
+    {
+      "bytes": 500000,
+      "wire_bytes": 666822,
+      "sha256": "519d49483f6f83790243ba2e6389667dafdd46ada180028e6f1548bf52ebf438",
+      "git_blob_sha": "939812144a27c903e0d73281b2dcce3a6acd8abf",
+      "seconds": 0.019,
+      "status": "VERIFIED_LOCAL_TEST_CLIENT"
+    },
+    {
+      "bytes": 1000000,
+      "wire_bytes": 1333493,
+      "sha256": "292c1d316893417882b81f1afea3f638227ef624b569f0b7dab83d5f2a3713f5",
+      "git_blob_sha": "ee3d77a11313f5d29577e546e045743c57b28461",
+      "seconds": 0.034,
+      "status": "VERIFIED_LOCAL_TEST_CLIENT"
+    },
+    {
+      "bytes": 2000000,
+      "wire_bytes": 2666825,
+      "sha256": "e4661a6af57f22b61fec813dce8e112a17ae460c193ffef4219dbea8ca6171c6",
+      "git_blob_sha": "04feba27aec4efe06f70ed2bcc419d5e6c8ece4b",
+      "seconds": 0.07,
+      "status": "VERIFIED_LOCAL_TEST_CLIENT"
+    },
+    {
+      "bytes": 5000000,
+      "wire_bytes": 6666825,
+      "sha256": "e97364b8bea8e4211d49d48524f03fb6e7272f19bb167f03c901e46c157f4b7c",
+      "git_blob_sha": "4682370ec20ebca28db6313245619d6e038f1451",
+      "seconds": 0.182,
+      "status": "VERIFIED_LOCAL_TEST_CLIENT"
+    },
+    {
+      "bytes": 8000000,
+      "wire_bytes": 10666825,
+      "sha256": "4d1f7bcd3d8fd1e19c6b81d000142e365a9d7c3a5fbe34da5dd0574c3349e02d",
+      "git_blob_sha": "7da3ed876d0ee3b7c125597f86828bd86eb314e9",
+      "seconds": 0.286,
+      "status": "VERIFIED_LOCAL_TEST_CLIENT"
+    },
+    {
+      "bytes": 10000000,
+      "wire_bytes": 13333495,
+      "sha256": "dd0fe039230b93d1727b614375e91fdea6969ff08df8fb49602bb238bb1162f9",
+      "git_blob_sha": "429440ec71a7d3d44c25a738604f94dc6ddcf4c9",
+      "seconds": 0.345,
+      "status": "VERIFIED_LOCAL_TEST_CLIENT"
+    },
+    {
+      "bytes": 16000000,
+      "wire_bytes": 21333495,
+      "sha256": "ca2b8edf5a9cfd0bce85ff1a02f39e86222dbb4588427e385374ec1773081f11",
+      "git_blob_sha": "67b4572ae32a7f9f061f777bd040373fab7d0498",
+      "seconds": 0.537,
+      "status": "VERIFIED_LOCAL_TEST_CLIENT"
+    },
+    {
+      "bytes": 20000000,
+      "wire_bytes": 26666827,
+      "sha256": "9fafce0200f80cab4b2249bd09a186335ff57bcab954bb3c052b41e2655d504b",
+      "git_blob_sha": "1dddf44e678d22eedea665184f90e71a5b05c671",
+      "seconds": 0.755,
+      "status": "VERIFIED_LOCAL_TEST_CLIENT"
+    },
+    {
+      "bytes": 25000000,
+      "wire_bytes": 33333495,
+      "sha256": "e5d8b0b6d7665c2f9346ab715fd0631cf0bbaefaaf269d5617f20fa1127b4eb0",
+      "git_blob_sha": "64bea6bf63dc81deee8826d4246d2855ae52eb26",
+      "seconds": 0.848,
+      "status": "VERIFIED_LOCAL_TEST_CLIENT"
+    },
+    {
+      "bytes": 32000000,
+      "wire_bytes": 42666827,
+      "sha256": "614a5ec2a03a06fc5667476147894399316bb06997ebd240d92ae827534066f7",
+      "git_blob_sha": "9fa15051ec882a0a6c26f15da70187c36164a9bf",
+      "seconds": 1.069,
+      "status": "VERIFIED_LOCAL_TEST_CLIENT"
+    },
+    {
+      "bytes": 40000000,
+      "wire_bytes": 53333495,
+      "sha256": "c08b5b4943bb54234b4a33892fdb1fedddac9ae76e245163c1eb947f15bb47ba",
+      "git_blob_sha": "0e35a3df4befbfad1a4bd69b6406f448bdc6732e",
+      "seconds": 1.431,
+      "status": "VERIFIED_LOCAL_TEST_CLIENT"
+    },
+    {
+      "bytes": 50000000,
+      "wire_bytes": 66666827,
+      "sha256": "be7c5614e92c85422ce67148a7b28ad00d79a36663dfc6a4cde8f6cb77abf0ce",
+      "git_blob_sha": "b85883598503a6a2348a866beab25f3badcdc6a6",
+      "seconds": 2.246,
+      "status": "VERIFIED_LOCAL_TEST_CLIENT"
+    }
+  ],
+  "synthetic_bytes_total": 209600000,
+  "invalid_size_and_uri_rejected": true,
+  "actions_runs": 0,
+  "artifacts": 0,
+  "chatgpt_host_qualified": false,
+  "github_download_qualified": false,
+  "limit_discovered": false,
+  "python": "3.13.5"
+}

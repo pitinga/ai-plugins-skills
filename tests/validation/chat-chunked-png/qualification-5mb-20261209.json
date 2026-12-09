@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-09",
+  "status": "VERIFIED_HYBRID_PUBLIC",
+  "direct_only": false,
+  "source_bytes": 5000000,
+  "source_sha256": "a911fa9a2de1a712ac903e494f7e3ec0dbdddea1abe6a5850b298082382a7b34",
+  "git_blob": "357bdcb885915dfda5791433d428d7a2b9e4fa76",
+  "immutable_commit": "e0a29542d5b9d279371f08c898cf7eaa24c10dc9",
+  "page_parts": {
+    "sizes": [
+      750000,
+      750000,
+      750000,
+      750000,
+      750000,
+      750000,
+      500000
+    ],
+    "sha256_matches": 7,
+    "base64_chars": 6666668,
+    "full_create_blob": "BLOCKED_HTTP2"
+  },
+  "split_blobs": [
+    {
+      "size": 3000000,
+      "sha": "36a90229a7666f3269c88b769c34174d84f104b1",
+      "sha256": "bd44a032aff6a021d78b9e00196a0da30a7e54f3788684c1ca6681f0bd4ac972"
+    },
+    {
+      "size": 2000000,
+      "sha": "ae419155935660ca46c538ce8f218baef727bce1",
+      "sha256": "99138875649d52bf8ee82dd4eb364b8c875199505ab6b79431e3a7e65add2982"
+    }
+  ],
+  "workflow": {
+    "branch": "feature/github-binary-transfer-5mb-qualification",
+    "sha": "a3794d83cbd892bf8dcdb8fef20ebd8dd1a31fda",
+    "run": 48318278387,
+    "conclusion": "success",
+    "artifact": 16291953988,
+    "zip_bytes": 5002034,
+    "zip_sha256": "607c08a6f0b38131ede0e8373fda692483e9e55a562491f6f8da7a285f7cd1bf",
+    "ref_published": false
+  },
+  "local_verified": {
+    "zip_digest": true,
+    "crc": true,
+    "exact_members": true,
+    "byte_equal": true,
+    "sha256": true,
+    "git_sha": true,
+    "exclusive_write_readback": true
+  },
+  "direct_range_read": {
+    "windows": 7,
+    "verified": 7,
+    "base64_chars": 6666668,
+    "base64_sha256": "9281a51e779a13565cc0cd28f27a89d73a88e08f828deb548f643784c97eceb9",
+    "local_written_from_ranges": false
+  },
+  "cleanup": {
+    "private_page": "trashed",
+    "library_test_file": "trashed",
+    "synthetic_objects": "retained",
+    "artifact_retention_days": 1
+  },
+  "prior_candidate_ci": 48305037178,
+  "private_repo_test": false,
+  "installed_plugin_changed": false
+}

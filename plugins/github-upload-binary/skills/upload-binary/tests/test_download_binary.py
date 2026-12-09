@@ -169,6 +169,20 @@ class TransferTests(unittest.TestCase):
         self.assertEqual(r["written"], [])
         self.assertFalse(list((self.root / "out").iterdir()))
 
+    def test_published_then_readback_failed(self):
+        from download_binary import local_state as real_state
+        def fail_readback(root, name, data):
+            if (root / name).exists():
+                return "DIFFERENT"
+            return real_state(root, name, data)
+        with patch("download_binary.local_state", side_effect=fail_readback):
+            r = self.run_transfer(apply=True)
+        self.assertEqual(r["status"], "BLOCKED_PARTIAL")
+        self.assertEqual(r["written"], ["out/p.png"])
+        self.assertEqual(r["verified_written"], [])
+        self.assertEqual(r["uncertain"], ["out/p.png"])
+        self.assertEqual((self.root / "out/p.png").read_bytes(), PNG)
+
     def test_real_fixture_digest(self):
         p = Path(__file__).parent / "fixtures" / "smoke.png"
         self.assertEqual(p.read_bytes(), PNG)

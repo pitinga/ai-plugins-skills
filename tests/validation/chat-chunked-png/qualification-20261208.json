@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-08",
+  "ordinary_chat": true,
+  "approved_direct_target_bytes": 5000000,
+  "block_bytes": 8192,
+  "live_experimental": {
+    "date": "2026-12-08",
+    "status": "VERIFIED_CHAT_RLE_ROUNDTRIP_ONLY",
+    "bytes": 16384,
+    "dimensions": [
+      32,
+      32
+    ],
+    "fixture": "synthetic valid RGB PNG with long zero-filled ancillary chunk and random markers; not representative high entropy",
+    "block_bytes": 8192,
+    "blocks": [
+      {
+        "index": 0,
+        "bytes": 8192,
+        "sha256": "70bde487fc4682fead4a5a0eff9ef57ca029e698b461db1dfbf0d04dc9d734a9",
+        "base64_sha256": "4992b8bb9c48c4c938493205a931e5aa36be4fdc8a0b045d3c150f8b9c3ecf86",
+        "text_blob_sha": "d50d8f9c23d24f110fc83effa1d27b2006e5ca50",
+        "start_line": 1,
+        "end_line": 183,
+        "returned_chars": 11162
+      },
+      {
+        "index": 1,
+        "bytes": 8192,
+        "sha256": "4346fe0b083ab443e7b5613306785c25c0471fd0aea117e8bcb5f8250e86f9b9",
+        "base64_sha256": "883c45adb5a4a6e4dd2b3c9938126ef59f02922c545d90daf38ee2f2e431ea86",
+        "text_blob_sha": "d32e147b25e956db954c7c945055a2b3e6ebcf4b",
+        "start_line": 183,
+        "end_line": 365,
+        "returned_chars": 11110
+      }
+    ],
+    "sha256": "a04cef29c7eeb252b6a581737c12624468a1911ad4c046888c45b8cd2b32b3ce",
+    "git_blob_sha": "40b9b39c473128f67eceb5e006fa2a126696b43b",
+    "commit": "7534b38bec0ffc00d1692a6468c0ce28a5bb3054",
+    "path": "tests/validation/chat-chunked-png/sample-16384-rle.png",
+    "base64_text_compaction": "lossless run count for observed A runs >=32, literal strings otherwise; no regeneration of bytes",
+    "upload_calls_independent": true,
+    "download_calls_independent": true,
+    "actual_local_file_written": true,
+    "local_original_restored_byte_equal": true,
+    "pillow_verify_and_load": true,
+    "intermediate_unreferenced_git_text_blobs": 2,
+    "intermediate_chunk_commits": 0,
+    "cleanup": "unreferenced objects are not guaranteed erased; no delete blob tool; synthetic fixture only",
+    "automated_bridge": false,
+    "high_entropy_qualified": false,
+    "actions_transport_used": false,
+    "library_staging_used": false
+  },
+  "connector_read": {
+    "status": "VERIFIED_CONNECTOR_FULL_AND_SAMPLED_RANGES_ONLY",
+    "repository": "pitinga/game-retro-arcade-mobile",
+    "bytes": 2000007,
+    "sha256": "9fe0e06b75c7d2136792b2439cf4e7bb50c4f6ff468b9708180332927819e0bb",
+    "git_blob_sha": "17845353f35d78190e448245f69785af969ecab1",
+    "source_commit": "49a2f7b2b1d7805e1f2d7d8332fb97f5041dca76",
+    "path": "docs/visual-targets/G01/R1/R1-V01-V14-approved.png",
+    "expected_sha_source": "immutable R1 README manifest independently recorded from original",
+    "full_response_chars": 2711121,
+    "blocks_total": 245,
+    "ranges": [
+      {
+        "index": 0,
+        "offset": 0,
+        "bytes": 8192,
+        "start_line": 1,
+        "end_line": 183,
+        "returned_chars": 11162,
+        "sha256": "80a45f5e1b4d3a52a32bd44c8f863450598a4a028326946f72c3cbc07ef66b7b"
+      },
+      {
+        "index": 1,
+        "offset": 8192,
+        "bytes": 8192,
+        "start_line": 183,
+        "end_line": 365,
+        "returned_chars": 11162,
+        "sha256": "ea72f9f857680733ed06f25e1ca1e519019d3ba5ea0275a1564f74aa9f54679e"
+      },
+      {
+        "index": 122,
+        "offset": 999424,
+        "bytes": 8192,
+        "start_line": 22210,
+        "end_line": 22392,
+        "returned_chars": 11162,
+        "sha256": "bf4f9e72ed42624efc336c51afc76655e13db8383d635e3ad9f9372577f1c90b"
+      },
+      {
+        "index": 243,
+        "offset": 1990656,
+        "bytes": 8192,
+        "start_line": 44237,
+        "end_line": 44419,
+        "returned_chars": 11162,
+        "sha256": "4e595366c028cb298e9411650a310dfec43c5e6d4324f827fa63258940706fca"
+      },
+      {
+        "index": 244,
+        "offset": 1998848,
+        "bytes": 1159,
+        "start_line": 44419,
+        "end_line": 44445,
+        "returned_chars": 1622,
+        "sha256": "f27933e6cb6ab16b0be5941e79f339f9fdeb994bb7c7e46ed33ac35162efdb82"
+      }
+    ],
+    "whole_sha256_matches_original_manifest": true,
+    "all_five_sampled_blocks_equal_full_response": true,
+    "all_245_ranges_tested": false,
+    "local_written": false,
+    "new_upload": false,
+    "actions_transport_used": false
+  },
+  "bridge_probes": {
+    "local_dns_github": "FAILED",
+    "gh": "NOT_INSTALLED",
+    "raw_url_container_download": "BLOCKED_URL_NOT_WEB_VIEWED",
+    "web_open_raw_and_blob": "INACCESSIBLE",
+    "connector_png_image_output": "DISPLAY_ONLY_NO_NEW_CONVERSATION_FILE",
+    "files_read_image": "OPAQUE_DISPLAY_HANDLE_NOT_ORIGINAL_BYTES",
+    "local_generated_base64_text": "NO_CONVERSATION_FILE_REFERENCE_OBSERVED",
+    "native_library_upload": "KNOWN_0.2.0_FALLBACK_ONLY",
+    "native_generic_connector_to_file_write": "NOT_AVAILABLE_IN_ADVERTISED_TOOLS"
+  },
+  "route_policy": {
+    "new": "size <= min(qualified_bytes, direct_target)",
+    "local_tests": 6,
+    "passed": 6,
+    "dependency": "minimal interface-equivalent Blocked and MAX_FILE stub; full repository CI not run in this test",
+    "target_5000001_fallback": true,
+    "integrity_auth_policy_partial_never_fallback": true
+  },
+  "qualification": {
+    "literal_high_entropy_roundtrip_max": 8193,
+    "compact_fixture_roundtrip_max": 16384,
+    "connector_full_verified_bytes": 2000007,
+    "automatic_direct_5mb": "BLOCKED_TRANSPORT",
+    "production_cutoff_increased": false,
+    "installed_plugin_updated": false,
+    "actions_transport_used": false
+  }
+}

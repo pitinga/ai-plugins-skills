@@ -29,15 +29,85 @@ def blob_sha(data):
     return hashlib.sha1(f"blob {len(data)}\0".encode("ascii") + data).hexdigest()
 
 
+def portable_path(value):
+    # A deliberately portable subset, including protection against NTFS streams,
+    # device names, ambiguous paths, and repository metadata.
+    if not isinstance(value, str):
+        raise Blocked("BLOCKED_POLICY", "Path must be a string")
+    for part in value.split("/"):
+        if (not part or part in (".", "..") or part.endswith((".", " "))
+                or any(ord(c) < 32 or ord(c) == 127 or c in '\\:*?"<>|' for c in part)
+                or part.casefold() == ".git"
+                or re.fullmatch(r"(?i:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])", part.split(".")[0])):
+            raise Blocked("BLOCKED_POLICY", f"Unsafe or nonportable path: {value!r}")
+    return value
+
+
+def check_paths(paths):
+    folded = [portable_path(p).casefold() for p in paths]
+    if len(set(folded)) != len(folded):
+        raise Blocked("BLOCKED_POLICY", "Duplicate or case-colliding paths")
+    paths_set = set(folded)
+    for name in folded:
+        parts = name.split("/")
+        if any("/".join(parts[:i]) in paths_set for i in range(1, len(parts))):
+            raise Blocked("BLOCKED_POLICY", "File and directory path collision")
+    # Reject differently cased directory aliases as well as final names.
+    parents = {}
+    for name in paths:
+        parts = name.split("/")
+        for i in range(1, len(parts)):
+            parent = "/".join(parts[:i])
+            previous = parents.setdefault(parent.casefold(), parent)
+            if previous != parent:
+                raise Blocked("BLOCKED_POLICY", "Case-colliding directory paths")
+
+
 def valid_path(path):
-    parts = path.split('/')
-    if (not path or '\\' in path or any(x in ('', '.', '..') for x in parts)
-            or any(ord(c) < 32 or ord(c) == 127 for c in path)
-            or any(x.lower() == '.git' for x in parts)
-            or path.lower().startswith('.github/workflows/')
-            or path.lower() in ('.gitattributes', '.gitmodules')):
-        raise Blocked('BLOCKED_POLICY', f'Unsafe or reserved destination: {path!r}')
+    portable_path(path)
+    # Preserve the existing upload-only protection of repository controls.
+    folded = path.casefold()
+    reserved = (".github/workflows", ".gitattributes", ".gitmodules")
+    if any(folded == p or folded.startswith(p + "/") for p in reserved):
+        raise Blocked("BLOCKED_POLICY", f"Reserved destination: {path!r}")
     return path
+
+
+def check_existing_paths(paths, tree):
+    # Include aliases of all implicit ancestors, even if the tree provider
+    # omits explicit directory records. Unrelated legacy aliases do not block
+    # a transfer unless a requested path or ancestor intersects them.
+    aliases = {}
+    for old in tree:
+        parts = old.split("/")
+        for i in range(1, len(parts) + 1):
+            prefix = "/".join(parts[:i])
+            aliases.setdefault(prefix.casefold(), set()).add(prefix)
+    for path in paths:
+        parts = path.split("/")
+        for i in range(1, len(parts) + 1):
+            prefix = "/".join(parts[:i])
+            matches = aliases.get(prefix.casefold(), set())
+            if matches - {prefix}:
+                raise Blocked("BLOCKED_POLICY", f"Existing tree case alias: {prefix}")
+
+
+def decode_bounded_base64(raw, size):
+    """Validate advertised size before copying/normalizing a response string."""
+    if type(size) is not int or not 0 <= size <= MAX_FILE:
+        raise ValueError("Invalid expected blob size")
+    chars = 4 * ((size + 2) // 3)
+    # GitHub wraps at 60 characters; tolerate CRLF and a terminal newline.
+    max_raw = chars + 2 * ((chars + 59) // 60 + 1)
+    if not isinstance(raw, str) or len(raw) > max_raw:
+        raise ValueError("Raw Base64 response exceeds size bound")
+    encoded = raw.replace("\r", "").replace("\n", "")
+    if len(encoded) != chars:
+        raise ValueError("Incorrect encoded length")
+    data = base64.b64decode(encoded, validate=True)
+    if len(data) != size or base64.b64encode(data).decode("ascii") != encoded:
+        raise ValueError("Incorrect size or noncanonical Base64")
+    return data
 
 
 def valid_base(base):
@@ -103,13 +173,11 @@ def upload(api, repo, base, artifacts, *, apply=False, allow_public=False, branc
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo) or any(x in ('.','..') for x in repo.split('/')):
         raise Blocked('BLOCKED_POLICY', 'Repository must be OWNER/REPO on github.com')
     valid_base(base)
-    if not artifacts or len({a.path for a in artifacts}) != len(artifacts):
-        raise Blocked('BLOCKED_POLICY', 'No files or duplicate destination paths')
+    if not artifacts:
+        raise Blocked('BLOCKED_POLICY', 'No files')
+    check_paths([a.path for a in artifacts])
     if sum(len(a.data) for a in artifacts) > MAX_BATCH:
         raise Blocked('BLOCKED_SIZE', 'Batch exceeds 50 MiB helper limit')
-    for a in artifacts:
-        if any(b.path.startswith(a.path + '/') for b in artifacts):
-            raise Blocked('BLOCKED_POLICY', 'Conflicting file/directory destinations')
     root = 'repos/' + repo
     def get(path): return api('GET', root + path)
     def post(path, body): return api('POST', root + path, body)
@@ -117,14 +185,19 @@ def upload(api, repo, base, artifacts, *, apply=False, allow_public=False, branc
         t = get('/git/trees/' + sha + '?recursive=1')
         if t.get('truncated') is not False or not isinstance(t.get('tree'), list):
             raise Blocked('BLOCKED_VERIFY', 'Incomplete tree; refusing to infer absent paths')
-        return {e['path']: e for e in t['tree']}
+        entries = {e['path']: e for e in t['tree']}
+        if len(entries) != len(t['tree']):
+            raise Blocked('BLOCKED_VERIFY', 'Duplicate Git tree paths')
+        return entries
     def verify_blob(a):
         r = get('/git/blobs/' + a.sha)
         try:
             if r.get('encoding') != 'base64' or r.get('sha') != a.sha:
                 raise ValueError('wrong blob metadata')
-            remote = base64.b64decode(''.join(r['content'].split()), validate=True)
-            if r.get('size') != len(a.data) or remote != a.data or blob_sha(remote) != a.sha:
+            if r.get('size') != len(a.data):
+                raise ValueError('wrong blob size')
+            remote = decode_bounded_base64(r['content'], len(a.data))
+            if remote != a.data or blob_sha(remote) != a.sha:
                 raise ValueError('wrong bytes')
         except (KeyError, TypeError, ValueError) as exc:
             raise Blocked('BLOCKED_VERIFY', f'Blob read-back mismatch: {a.path}') from exc
@@ -137,6 +210,7 @@ def upload(api, repo, base, artifacts, *, apply=False, allow_public=False, branc
     head = get(ref_endpoint)['object']['sha']
     tree = get('/git/commits/' + head)['tree']['sha']
     old = read_tree(tree)
+    check_existing_paths([a.path for a in artifacts], old)
     receipt = {'repository': repo, 'base': base, 'base_sha': head, 'files': [a.receipt() for a in artifacts]}
     new = []
     for a in artifacts:
