@@ -1,0 +1,78 @@
+name: Isolated synthetic 5 MB transfer qualification
+on:
+  push:
+    branches: [feature/github-binary-transfer-5mb-qualification]
+permissions:
+  contents: read
+jobs:
+  assemble:
+    if: ${{ github.repository == 'pitinga/ai-plugins-skills' && github.event.before == '33f67e3ae924b81be210e812e25caed86479bd50' && github.ref == 'refs/heads/feature/github-binary-transfer-5mb-qualification' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Assemble and verify original synthetic bytes from two Git blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, hashlib, json, os, urllib.request
+          from pathlib import Path
+          api = 'https://api.github.com/repos/pitinga/ai-plugins-skills'
+          def request(path, data=None):
+              payload = None if data is None else json.dumps(data).encode()
+              req = urllib.request.Request(api + path, data=payload, headers={
+                  'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                  'Accept': 'application/vnd.github+json',
+                  'X-GitHub-Api-Version': '2022-11-28',
+                  'Content-Type': 'application/json',
+                  'User-Agent': 'gbt-synthetic-qualification',
+              })
+              with urllib.request.urlopen(req, timeout=45) as response:
+                  return json.load(response)
+          def gitsha(data):
+              return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+          def verify(data, size, sha256, sha):
+              if len(data) != size or hashlib.sha256(data).hexdigest() != sha256 or gitsha(data) != sha:
+                  raise RuntimeError('integrity mismatch')
+          specs = [
+              (3000000, 'bd44a032aff6a021d78b9e00196a0da30a7e54f3788684c1ca6681f0bd4ac972', '36a90229a7666f3269c88b769c34174d84f104b1'),
+              (2000000, '99138875649d52bf8ee82dd4eb364b8c875199505ab6b79431e3a7e65add2982', 'ae419155935660ca46c538ce8f218baef727bce1'),
+          ]
+          chunks = []
+          for size, digest, sha in specs:
+              obj = request('/git/blobs/'+sha)
+              if obj['sha'] != sha or obj['size'] != size or obj['encoding'] != 'base64':
+                  raise RuntimeError('unexpected blob metadata')
+              data = base64.b64decode(''.join(obj['content'].split()), validate=True)
+              verify(data,size,digest,sha)
+              chunks.append(data)
+          data = b''.join(chunks)
+          digest = 'a911fa9a2de1a712ac903e494f7e3ec0dbdddea1abe6a5850b298082382a7b34'
+          sha = '357bdcb885915dfda5791433d428d7a2b9e4fa76'
+          verify(data,5000000,digest,sha)
+          result = request('/git/blobs', {'content':base64.b64encode(data).decode(), 'encoding':'base64'})
+          if result['sha'] != sha: raise RuntimeError('GitHub returned wrong final SHA')
+          tree = request('/git/trees', {'tree':[{'path':'sample-5000000.bin','mode':'100644','type':'blob','sha':sha}]})
+          commit = request('/git/commits', {'message':'test: isolated synthetic 5 MB binary, no ref publication','tree':tree['sha'],'parents':['33f67e3ae924b81be210e812e25caed86479bd50']})
+          remote = request('/git/blobs/'+sha)
+          restored = base64.b64decode(''.join(remote['content'].split()), validate=True)
+          verify(restored,5000000,digest,sha)
+          if restored != data: raise RuntimeError('readback mismatch')
+          path = Path('qualification-output')
+          path.mkdir()
+          with (path/'sample-5000000.bin').open('xb') as f: f.write(restored)
+          receipt = {'size':5000000,'sha256':digest,'git_blob_sha':sha,'immutable_commit':commit['sha'],'run_id':os.environ['GITHUB_RUN_ID'],'source':'original two independently hashed Git blobs','ref_published':False}
+          (path/'receipt.json').write_text(json.dumps(receipt,indent=2),encoding='utf-8')
+          print(json.dumps(receipt))
+          PY
+      - name: Return verified binary to ChatGPT
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: synthetic-5mb-transfer-qualification
+          path: qualification-output/
+          retention-days: 1
+          if-no-files-found: error
