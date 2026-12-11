@@ -20,16 +20,19 @@
         "displayName": "Godot Visual Fidelity",
         "logo": "./assets/logo.svg",
         "longDescription": "Implement approved Godot visual references with measured geometry, asset fidelity, real captures and independent approval.",
-        "shortDescription": "Godot visual fidelity"
+        "shortDescription": "Godot UI visual fidelity QA"
       }
     }
   },
   "keywords": [
     "godot",
+    "gdscript",
     "ui",
     "visual-fidelity",
+    "mockup",
     "png",
     "screenshot",
+    "qa",
     "mobile"
   ],
   "name": "godot-visual-fidelity",
