@@ -9,7 +9,9 @@ Public monorepo of reusable AI-agent plugins, independent skills, and supporting
 | GitHubUploadBinary | 0.1.0 | Verified binary upload | Initial source baseline; live host transfer not yet qualified |
 | [GitHubBinaryTransfer](plugins/github-upload-binary/README.md) | 0.2.0 candidate | Upload, download, verification, restore and safe sync | See [roadmap](ROADMAP.md); host qualification pending |
 
-The current plugin includes a Python 3.10+ GitHub CLI helper and offline tests. It does not deploy a server or create a ChatGPT file bridge. No additional Python dependencies are required.
+| [Godot Visual Fidelity](plugins/godot-visual-fidelity/README.md) | 0.1.0 candidate | Approved Godot UI fidelity and visual QA | Source candidate; qualification pending |
+
+The binary-transfer plugin includes a Python 3.10+ GitHub CLI helper and offline tests. It does not deploy a server or create a ChatGPT file bridge. No additional Python dependencies are required.
 
 ```sh
 python -m unittest discover -s plugins/github-upload-binary/skills/upload-binary/tests -v

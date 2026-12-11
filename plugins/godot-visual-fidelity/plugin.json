@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Abner N.P."
+  },
+  "description": "Implement approved Godot visual references with measured geometry, asset fidelity, real captures and independent approval.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Interactive"
+        ],
+        "category": "Productivity",
+        "composerIcon": "./assets/logo.svg",
+        "defaultPrompt": [
+          "Implement this approved visual reference in Godot and verify real screenshots.",
+          "Review the actual game capture against the approved reference without changing gameplay."
+        ],
+        "developerName": "Abner N.P.",
+        "displayName": "Godot Visual Fidelity",
+        "logo": "./assets/logo.svg",
+        "longDescription": "Implement approved Godot visual references with measured geometry, asset fidelity, real captures and independent approval.",
+        "shortDescription": "Godot visual fidelity"
+      }
+    }
+  },
+  "keywords": [
+    "godot",
+    "ui",
+    "visual-fidelity",
+    "png",
+    "screenshot",
+    "mobile"
+  ],
+  "name": "godot-visual-fidelity",
+  "version": "0.1.0"
+}
