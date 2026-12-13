@@ -1,0 +1,34 @@
+{
+  "interface": {
+    "capabilities": [],
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Analise esta ROM ou desmontagem Atari 2600 e produza uma especificação de migração baseada em evidências.",
+      "Mapeie as mecânicas, colisões, estados e determinismo deste jogo Atari 2600.",
+      "Compare a implementação moderna com a referência original e identifique divergências de fidelidade."
+    ],
+    "developerName": "pitinga",
+    "displayName": "Atari 2600 ASM Migration",
+    "longDescription": "Analisa ROMs e Assembly do Atari 2600, identifica memória, bancos, temporização, ativos e mecânicas, e prepara especificações verificáveis e independentes de engine para migração de jogos. Usa ferramentas externas somente quando disponíveis e autorizadas.",
+    "shortDescription": "Migração de jogos Atari 2600",
+    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/logo.svg"
+  },
+  "name": "atari2600-asm-migration",
+  "version": "0.1.0",
+  "description": "Análise fundamentada em evidências de ROMs e Assembly 6502/6507 do Atari 2600 e especificação de migração fiel para engines modernas, com separação entre simulação, renderização, entrada e áudio.",
+  "author": {
+    "name": "pitinga"
+  },
+  "keywords": [
+    "atari2600",
+    "6507",
+    "6502",
+    "tia",
+    "riot",
+    "reverse-engineering",
+    "game-migration",
+    "godot"
+  ],
+  "skills": "./skills"
+}

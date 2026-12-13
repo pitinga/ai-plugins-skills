@@ -60,3 +60,9 @@ Next development cycle: [0.2.1 remediation plan](docs/roadmap-0.2.1.md). Release
 - Validate manifests and references; verify exact candidate CI.
 - Private host activation and independent behavioral qualification; real project pilot with explicit reviewer and developer gates.
 - No MCP deployment or external paid dependency.
+
+## Atari 2600 ASM Migration 0.1.0
+- ATM-01: import reviewed source, manifest, references and structural tests; candidate branch prepared.
+- ATM-02: verify candidate CI, package structure and repository review.
+- ATM-03: qualify with an authorized ROM/disassembly, real tool versions and reproducible traces; compare an engine port without assuming fidelity.
+- No release, account update or game asset distribution is implied.
