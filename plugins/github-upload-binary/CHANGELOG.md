@@ -2,6 +2,8 @@
 
 ## 0.2.1 — unreleased
 
+- Qualified actual 7,615,896-byte Git LFS inverse download to local Debian via authorized runner and artifact handoff; offline gh installation verified. Direct upload gate unchanged; local gh authentication absent.
+
 - Exact candidate CI passed six applicable jobs; read-only reconciliation returned 404 for previously failed 3.2/4/5 MB blobs. Native bridge still unavailable; no threshold increase.
 
 - Connector-only new PNG verified through 3 MB immutable read-back; 3.1 MB blob creation succeeded, 3.2–5 MB failed at final create_blob. Proposed native file-reference bridge; direct ordinary-Chat 5 MB remains blocked. No production threshold increase.
