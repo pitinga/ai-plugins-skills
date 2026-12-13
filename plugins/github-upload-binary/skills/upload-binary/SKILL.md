@@ -41,3 +41,7 @@ Connector-specific: prefer `fetch_file(..., encoding:"base64", ref:commitSha)` f
 
 ## Git LFS downloads and local prerequisites
 Use the [qualified LFS extension and offline gh bootstrap preflight](references/native-download-runbook.md#qualified-lfs-extension-2026-12-13). Resolve immutable pointers, retrieve authorized LFS objects through a supported runner or authenticated local runtime, and verify exact size and SHA-256 before local success. The 7,615,896-byte Debian package was verified locally; this does not qualify direct upload or arbitrary sizes. Check network, tool and authentication capabilities separately.
+
+
+### Network diagnostic inventory
+Consult [network-endpoints.json](references/network-endpoints.json) for hostnames, historical observations and probe results. This is a diagnostic inventory, not a fixed DNS configuration or network policy. Check authorized DNS, TCP, TLS and authentication separately. If network access is unavailable, use an existing authorized connector or verified artifact handoff; never override restrictions or disable TLS verification.

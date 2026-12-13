@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "observation_date": "2026-12-13",
+  "purpose": "Diagnostic inventory only; not a routing or allowlist configuration. Historical IPs supplied by owner, not independently confirmed as current DNS records. CDN addresses may change. Additional endpoints may be returned by authorized services.",
+  "policy": "Use normal DNS and authorized network paths. Do not modify hosts, DNS, proxies, firewall, TLS validation or credentials to evade network restrictions. If DNS or TCP fails, report separately and select an already supported authorized transport.",
+  "port": 443,
+  "timeout_seconds": 3,
+  "endpoints": [
+    {
+      "host": "github.com",
+      "purpose": "Git HTTPS and GitHub web",
+      "historical_ipv4": [
+        "140.82.114.3",
+        "140.82.112.4",
+        "140.82.112.3",
+        "140.82.114.4"
+      ],
+      "tcp_443": [
+        "refused",
+        "refused",
+        "refused",
+        "refused"
+      ]
+    },
+    {
+      "host": "api.github.com",
+      "purpose": "GitHub REST",
+      "historical_ipv4": [
+        "140.82.112.5",
+        "140.82.112.6",
+        "140.82.114.5",
+        "140.82.113.5"
+      ],
+      "tcp_443": [
+        "refused",
+        "refused",
+        "timeout",
+        "timeout"
+      ]
+    },
+    {
+      "host": "deb.debian.org",
+      "purpose": "Debian package acquisition",
+      "historical_ipv4": [
+        "151.101.2.132",
+        "151.101.66.132",
+        "151.101.130.132",
+        "151.101.194.132"
+      ],
+      "tcp_443": [
+        "refused",
+        "timeout",
+        "refused",
+        "timeout"
+      ]
+    },
+    {
+      "host": "raw.githubusercontent.com",
+      "historical_ipv4": [],
+      "tcp_443": [],
+      "status": "not_tested"
+    },
+    {
+      "host": "objects.githubusercontent.com",
+      "historical_ipv4": [],
+      "tcp_443": [],
+      "status": "not_tested"
+    },
+    {
+      "host": "release-assets.githubusercontent.com",
+      "historical_ipv4": [],
+      "tcp_443": [],
+      "status": "not_tested"
+    },
+    {
+      "host": "codeload.github.com",
+      "historical_ipv4": [],
+      "tcp_443": [],
+      "status": "not_tested"
+    },
+    {
+      "host": "security.debian.org",
+      "historical_ipv4": [],
+      "tcp_443": [],
+      "status": "not_tested"
+    }
+  ]
+}

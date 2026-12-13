@@ -2,6 +2,8 @@
 
 ## 0.2.1 — unreleased
 
+- Added diagnostic endpoint inventory and reproduced local DNS and TCP/443 failures; native local gh transfer remains blocked.
+
 - Qualified actual 7,615,896-byte Git LFS inverse download to local Debian via authorized runner and artifact handoff; offline gh installation verified. Direct upload gate unchanged; local gh authentication absent.
 
 - Exact candidate CI passed six applicable jobs; read-only reconciliation returned 404 for previously failed 3.2/4/5 MB blobs. Native bridge still unavailable; no threshold increase.
