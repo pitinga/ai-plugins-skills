@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "status": "VERIFIED_LOCAL",
+  "route": "LFS_PULL_ACTIONS_ARTIFACT_CONNECTOR",
+  "scope": "exact two public release archives in ordinary Chat; not general LFS or direct host transport qualification",
+  "source": {
+    "repository": "pitinga/ollama-benchmark",
+    "visibility": "public",
+    "commit": "8be5cf6dcb9ece04c3c74212cbb49ce3d220b217",
+    "acquisition_commit": "39ab36bc695c183f1a8d7e9ac61d5c254f02e458",
+    "acquisition_run": 49169752153,
+    "workflow_commit": "c344c9768c30ad881d65e741fb0505507d206dd1",
+    "handoff_commit": "845536699040f848d5c1d6ad6ef6bbd363688c0c"
+  },
+  "run": {
+    "id": 49170419292,
+    "job": 151259678341,
+    "conclusion": "success",
+    "permissions": "contents:read",
+    "retention_days": 1
+  },
+  "files": [
+    {
+      "path": "tools/auxiliary/powershell/powershell-7.6.10-linux-x64.tar.gz",
+      "size_bytes": 73423947,
+      "sha256": "e261cabc91c78a9afe8d1e5f24731ab0d38204735ab2ec94b0af55102652e10d",
+      "pointer_git_blob_sha1": "f24c1d1691758300bd89a5ef909b09832197be31",
+      "publisher_sha256_verified": true,
+      "artifact": {
+        "id": 16700066241,
+        "size_bytes": 73425836,
+        "sha256": "23a42029b82071f152afcc4b6b82b27bc5bbf36c090cfe4e9c13d868e2c3dc98",
+        "layout": "9 ordered parts (8 MiB maximum) and SHA256SUMS"
+      }
+    },
+    {
+      "path": "tools/auxiliary/psscriptanalyzer/PSScriptAnalyzer.1.24.0.nupkg",
+      "size_bytes": 14619371,
+      "sha256": "e86c97d44bb1bc8a1de35e753b85ea1d938f6f9f881639a181507e079bca4556",
+      "pointer_git_blob_sha1": "a2f7a994bf968080e2a4fc79cd57dfef290ceeda",
+      "publisher_sha256_verified": false,
+      "artifact": {
+        "id": 16700265173,
+        "size_bytes": 14619751,
+        "sha256": "35e57a0b35efef550a2ad8cc04af6927225863fe12bb7328ccf3177a9addc7ac",
+        "layout": "one original archive and SHA256SUMS"
+      }
+    }
+  ],
+  "total_original_bytes": 88043318,
+  "local_recheck": {
+    "date": "2026-12-13",
+    "zip_sha256_matches": 2,
+    "original_sha256_matches": 2,
+    "powershell": "7.6.10",
+    "psscriptanalyzer": "1.24.0",
+    "smoke_rule": "PSAvoidUsingWriteHost",
+    "exit_code": 0
+  },
+  "limitations": [
+    "Not direct 5 MB route or ordinary Git blob API transfer; no change to thresholds or known restrictions.",
+    "LFS OID SHA-256 is the content digest; Git SHA-1 is the pointer blob digest, not the binary digest.",
+    "PowerShell release digest verified; analyzer publisher digest unavailable, observed official release hash only.",
+    "Largest ZIP 73425836 bytes; the parts are inside that ZIP, not separately fetched. This does not establish an upper host size limit.",
+    "Public repository only; arbitrary private repository and automated general LFS support remain unqualified.",
+    "No release, installed plugin update or new plugin CI claimed."
+  ]
+}

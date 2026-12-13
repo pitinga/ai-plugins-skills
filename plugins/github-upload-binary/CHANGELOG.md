@@ -2,6 +2,8 @@
 
 ## 0.2.1 — unreleased
 
+- Qualified public LFS-to-local artifact fallback: 88,043,318 original bytes (two actual release archives), largest ZIP 73,425,836 bytes; independent local hashes and tool smoke verified. Added reproducible runbook and immutable evidence. No direct threshold increase or generic LFS support claim.
+
 - Experimental 5 MB public hybrid round trip passed original byte equality via recovered Page bridge, split Git blobs, isolated Actions assembly and artifact handoff. Direct 5 MB ranged connector read passed; direct-only local delivery and production cutoff remain unqualified.
 
 - Exact candidate CI passed six applicable jobs; read-only reconciliation returned 404 for previously failed 3.2/4/5 MB blobs. Native bridge still unavailable; no threshold increase.

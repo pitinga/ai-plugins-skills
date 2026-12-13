@@ -45,3 +45,7 @@ For reproduction without conversation history, follow the [self-contained runboo
 
 ## F. Verified inverse artifact handoff
 When direct local authenticated GitHub access is unavailable, use the [native download runbook](native-download-runbook.md) only with an authorized repository runner and artifact connector. The qualified route retrieves immutable Git blobs via Base64 in a read-only runner, verifies bytes, creates a short-lived artifact, downloads that artifact through the authenticated GitHub connector, then independently checks its ZIP digest and original bytes in the ChatGPT file runtime before materializing the requested files. Six formats, 979256 bytes, all matched. This is not an exact reversal of the Library text bridge. No new key or external storage; do not expose private data or claim arbitrary host/repo/size qualification. Evidence: run 47968861133, job 147149503062, artifact 16127317181, tests/validation/library-multiformat/inverse-evidence.json.
+
+### F.1. Large public LFS artifact handoff
+
+[Qualified LFS artifact procedure](lfs-artifact-download-runbook.md): 88,043,318 original bytes, max original 73,423,947 bytes and max ZIP 73,425,836 bytes. Exact immutable LFS OIDs and artifact digests matched actual local bytes. Requires approved Actions and connector handoff; not direct route, not a new universal size limit. Ordinary blob helpers continue rejecting LFS pointers.

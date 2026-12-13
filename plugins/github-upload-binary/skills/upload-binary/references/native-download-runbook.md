@@ -58,3 +58,7 @@ For the test, expected data comprised the six simple basenames in the immutable 
 Record source commit, source paths, expected and actual hashes, workflow/run/job and artifact IDs, archive digest, actual local file paths, local validation and cleanup state. Retain only authorized output; let short-lived test artifact expire under the configured retention or clean up explicitly if authorized. Do not remove repository originals, unrelated artifacts or files. Report the scope of verification, not merely the fact that the workflow succeeded.
 
 Statuses: VERIFIED_LOCAL only when actual local bytes match; VERIFIED_RUNNER_ONLY when runner files match but local handoff is unavailable; BLOCKED_TRANSPORT / BLOCKED_VERIFY / BLOCKED_POLICY otherwise. The exact inverse private Library text-writing route, large native host downloads beyond the six-file test, arbitrary private repositories, general release asset and LFS support remain to qualify. A public test fixture does not imply authorization to stage private project data in this repository.
+
+## Separate LFS qualification (2026-12-13)
+
+See [LFS artifact handoff](lfs-artifact-download-runbook.md) for the actual public LFS-to-local 88,043,318-byte qualification. The ordinary Git REST blob test above is unchanged; LFS uses a separate exact-object pull and artifact transport contract. No direct-host or generic LFS support claim.
