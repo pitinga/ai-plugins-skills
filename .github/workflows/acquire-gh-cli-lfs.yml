@@ -10,7 +10,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   acquire:
-    if: github.run_attempt == 1 && github.event.head_commit.message == 'chore: acquire verified Debian gh package via LFS'
+    if: >-
+      github.run_attempt == 1 && github.event.head_commit.message == 'chore: acquire verified Debian gh package via LFS'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
