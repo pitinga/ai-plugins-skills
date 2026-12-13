@@ -1,0 +1,65 @@
+name: Acquire Debian GitHub CLI into LFS
+on:
+  push:
+    branches: [feature/gh-cli-lfs-bootstrap]
+    paths: ['.github/workflows/acquire-gh-cli-lfs.yml']
+permissions:
+  contents: write
+concurrency:
+  group: acquire-gh-cli-lfs-bootstrap
+  cancel-in-progress: false
+jobs:
+  acquire:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'chore: acquire verified Debian gh package via LFS'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          lfs: false
+          persist-credentials: true
+      - name: Acquire, validate, publish and retrieve LFS object
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=feature/gh-cli-lfs-bootstrap
+          path=tools/auxiliary/gh/gh_2.46.0-3_amd64.deb
+          hash=4af2d243a11c94ade52aa2e66bb28d8a048fc05f95e2f7cb0e0ecad2343ea872
+          size=7615896
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          test ! -e "$path"
+          mkdir -p "$(dirname "$path")"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 90 --max-filesize "$size" --output "$path" 'https://deb.debian.org/debian/pool/main/g/gh/gh_2.46.0-3_amd64.deb'
+          test "$(wc -c < "$path")" -eq "$size"
+          printf '%s  %s\n' "$hash" "$path" | sha256sum --check
+          test "$(dpkg-deb -f "$path" Package)" = gh
+          test "$(dpkg-deb -f "$path" Version)" = 2.46.0-3
+          test "$(dpkg-deb -f "$path" Architecture)" = amd64
+          git lfs install --local
+          printf '*.deb filter=lfs diff=lfs merge=lfs -text\n' > tools/auxiliary/gh/.gitattributes
+          printf '%s  %s\n' "$hash" "$(basename "$path")" > tools/auxiliary/gh/SHA256SUMS
+          printf '%s\n' '# Debian GitHub CLI bootstrap archive' '' 'Original, unmodified Debian trixie AMD64 package. Source: https://packages.debian.org/trixie/amd64/gh/download . Corresponding Debian source: https://packages.debian.org/source/trixie/gh . Package copyright and licenses are included in the archive. Verify SHA256SUMS before use. Development-only; not part of the plugin package.' > tools/auxiliary/gh/README.md
+          git add -- "$path" tools/auxiliary/gh/.gitattributes tools/auxiliary/gh/SHA256SUMS tools/auxiliary/gh/README.md
+          test "$(git show ":$path")" = "$(printf 'version https://git-lfs.github.com/spec/v1\noid sha256:%s\nsize %s' "$hash" "$size")"
+          git config --local user.name 'github-actions[bot]'
+          git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: cache official gh deb in Git LFS'
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$GITHUB_SHA"
+          git push origin "HEAD:refs/heads/$branch"
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)"
+          git show "HEAD:$path" > "$path"
+          store="$RUNNER_TEMP/gh-lfs-retrieval"
+          git -c lfs.storage="$store" lfs fetch origin HEAD --include="$path" --exclude=""
+          git -c lfs.storage="$store" lfs checkout "$path"
+          test "$(wc -c < "$path")" -eq "$size"
+          printf '%s  %s\n' "$hash" "$path" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/gh-lfs-verified"
+          cp -- "$path" "$RUNNER_TEMP/gh-lfs-verified/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: gh-debian-lfs-verified
+          path: ${{ runner.temp }}/gh-lfs-verified/gh_2.46.0-3_amd64.deb
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
