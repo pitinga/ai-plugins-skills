@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 - 2026-12-14
+
+- DBG-02: align display name to QEMU Guest Agent in both manifests to test skill catalog resolution.
+- Preserve package identity, Skill source and all technical references. Diagnostic only; runtime verification pending.
+
 ## 0.1.1 — 2026-12-14
 
 - Mandatory execution boundary: never install or execute QEMU/libvirt in the ChatGPT local VM/sandbox, including TCG fallback.

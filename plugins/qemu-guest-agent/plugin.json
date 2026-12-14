@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "qemu-guest-agent",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Skill para QEMU/KVM, libvirt e QGA, execução e transferência verificadas, ciclo de vida e CI de VMs Linux/Windows.",
   "author": {
     "name": "pitinga"
@@ -17,7 +17,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "QEMU Guest Agent Skills",
+        "displayName": "QEMU Guest Agent",
         "shortDescription": "QEMU, libvirt e VMs",
         "longDescription": "Orientações revisadas para QEMU Guest Agent, libvirt, operação autorizada de VMs e CI, sem executor embutido.",
         "developerName": "pitinga",

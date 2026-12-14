@@ -69,3 +69,7 @@ Next development cycle: [0.2.1 remediation plan](docs/roadmap-0.2.1.md). Release
 ### QEMU Guest Agent 0.1.1
 - Enforce external worker VM provisioning before hypervisor installation. Never retry local ChatGPT sandbox installation, KVM or TCG.
 - Keep QGA-03 live qualification pending on authorized external VM; explicit BLOCKED_EXTERNAL_VM otherwise.
+
+### QEMU Guest Agent 0.1.2 — DBG-02
+- Display-name alignment published to existing private plugin; source verified, no duplicate.
+- Fresh-session catalog and skill read verification pending; current session still returns generic internal error. Consider minimal package only after fresh-session test, preserve external VM boundary.
