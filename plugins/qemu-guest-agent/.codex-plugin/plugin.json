@@ -11,7 +11,7 @@
     "defaultPrompt": "Revise a configuração e automação de uma VM autorizada com QEMU Guest Agent."
   },
   "name": "qemu-guest-agent",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Skill para QEMU/KVM, libvirt e QGA, execução e transferência verificadas, ciclo de vida e CI de VMs Linux/Windows.",
   "author": {
     "name": "pitinga"
