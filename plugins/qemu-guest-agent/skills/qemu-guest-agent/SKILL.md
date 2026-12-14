@@ -14,6 +14,41 @@ Skill derivada de SKILL-QEMU.md fornecido pelo usuário e revisada tecnicamente.
 Não é um hipervisor, uma CLI ou um conector para a máquina do usuário. Não
 assuma acesso ao host, ao libvirt ou ao guest. Não contorne políticas do ambiente.
 
+## Regra obrigatória de ambiente de execução
+
+**A VM local/sandbox do ChatGPT (incluindo Python, terminal, container e ambiente
+transitório do agente) é somente plano de controle. É proibido instalar ou
+executar QEMU/KVM, libvirt, virsh, virt-install, qemu-img ou QGA nela.** A
+inviabilidade desse ambiente já foi constatada pelo usuário; não repita testes
+de instalação, tentativas de habilitar KVM, sudo, alterações de permissões ou
+fallback para TCG nessa VM. Não use outro container local para contornar a regra.
+
+Separe três ambientes:
+- **Controle:** ChatGPT prepara arquivos, scripts, workflows, solicitações e
+  interpreta resultados. Testes offline puros (mocks/validação de texto) são
+  permitidos; nenhum acesso ao hipervisor local.
+- **VM de trabalho externa:** primeiro provisionar uma VM Linux separada,
+  autorizada e compatível com a virtualização necessária, por mecanismo externo
+  disponível e aprovado (por exemplo, runner GitHub Actions provisionado para
+  o trabalho ou infraestrutura autorizada). Instalar QEMU/libvirt e dependências
+  exclusivamente dentro dessa VM, após verificar identidade, permissões,
+  arquitetura, suporte à virtualização aninhada e orçamento. A instalação é
+  parte do provisionamento autorizado; não exige tentativa prévia na sandbox.
+- **Guest de teste:** VM criada pelo QEMU/libvirt dentro da VM de trabalho;
+  instalar o QEMU Guest Agent e drivers no guest correspondente. QGA permite
+  operar esse guest sem SSH quando o canal estiver pronto; o plano de controle
+  ainda precisa de um mecanismo autorizado para operar a VM de trabalho.
+
+Fluxo: verificar mecanismo externo autorizado → provisionar/identificar a VM
+externa deste ciclo → confirmar acesso e capacidade → instalar ferramentas nela
+→ criar guest → validar QGA → executar testes e coletar artefatos → limpar apenas
+recursos próprios. Não assuma que um runner hospedado oferece KVM; confirme no
+runner externo, não na sandbox. TCG somente na VM externa, quando explicitamente
+aprovado e dentro do orçamento. Não criar infraestrutura paga nem novas
+credenciais automaticamente. Se não houver mecanismo externo disponível ou
+autorizado, reportar `BLOCKED_EXTERNAL_VM` e entregar o plano/workflow, sem
+instalação local, sem afirmar execução e sem provisionamento fictício.
+
 ## 0. Regras de ouro
 
 1. QGA é um protocolo JSON de estilo QMP. O canal libvirt convencional é
@@ -41,12 +76,13 @@ assuma acesso ao host, ao libvirt ou ao guest. Não contorne políticas do ambie
 
 ## 1. Diagnóstico e ferramentas
 
-Identifique o host, distribuição/versão, arquitetura CPU, guest, URI libvirt,
+Na VM de trabalho externa confirmada, identifique o host, distribuição/versão, arquitetura CPU, guest, URI libvirt,
 UUID da VM, modo de acesso, KVM efetivo e comandos habilitados. Comece por
 inspeção somente leitura; não procure credenciais nem outros guests fora do
 escopo. Verifique disponibilidade de `virsh`, `qemu-system-*`, `qemu-img`,
 `virt-install`, `cloud-localds`, `jq`, `libvirt_qemu`, `libguestfs`, serviço do
-agente e drivers. Não instale dependências automaticamente. Prefira versões
+agente e drivers. Instale dependências somente na VM de trabalho externa ou
+no guest correto, dentro do provisionamento autorizado. Nunca na sandbox do ChatGPT. Prefira versões
 suportadas pelo fornecedor e compatíveis com o projeto (LTS ou equivalente).
 
 No Linux, confira canal e serviço; no Windows, driver VirtIO serial e QEMU-GA.
@@ -63,7 +99,8 @@ libvirt do socket QGA raw exclusivo. Veja [protocolo](references/protocol.md).
 
 ## 3. Provisionamento
 
-Use cloud image oficial verificável e overlay qcow2 exclusivo com backing
+Somente após a VM de trabalho externa estar provisionada e validada,
+use cloud image oficial verificável e overlay qcow2 exclusivo com backing
 imutável; valide tamanho, formato, arquitetura, suporte cloud-init e
 compatibilidade do guest. Crie nomes únicos e manifesto de propriedade;
 se já existir, inspecione e reexecute apenas etapas pendentes. Evite acesso
@@ -147,7 +184,9 @@ freeze, arquivos, arquitetura e KVM. Colete logs com segredos removidos.
 
 ## 11. Checklist e evidência
 
-Antes de qualquer ação, leia AGENTS.md e aplique Skills pertinentes de Bash,
+Antes de qualquer ação, aplique a regra obrigatória de ambiente;
+confirme a VM de trabalho externa antes de instalar ou executar ferramentas.
+Leia AGENTS.md e aplique Skills pertinentes de Bash,
 PowerShell, Python, GitHub, segurança e governança, se disponíveis. Identifique
 escopo, recurso e operação autorizada; não execute exemplos automaticamente.
 Registre versões, UUID, comandos (sem segredos), limites, respostas, estado

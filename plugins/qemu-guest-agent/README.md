@@ -1,4 +1,4 @@
-# QEMU Guest Agent Skills v0.1.0
+# QEMU Guest Agent Skills v0.1.1
 
 Skill privada para QEMU/KVM, libvirt, Linux/Windows guests, execução sem SSH,
 transferência de arquivos, cloud-init, ciclo de vida e CI. Baseada no arquivo
@@ -10,3 +10,9 @@ transferências verificadas e teardown seguro". O plugin contém instruções e
 exemplos Markdown, não um executor remoto. Nenhum hipervisor, servidor MCP,
 hook, instalador, credencial ou script autoexecutável é empacotado. A Skill
 não garante acesso ao host/guest. Testes offline não comprovam operação real.
+
+**Ambiente obrigatório:** a VM local do ChatGPT é apenas plano de controle;
+nunca instale ou execute QEMU/libvirt nela. Provisione primeiro uma VM de
+trabalho externa autorizada, instale QEMU/libvirt nessa VM e crie o guest de
+teste com QGA. Se não houver mecanismo externo aprovado, informe
+`BLOCKED_EXTERNAL_VM`. A restrição também se aplica a fallback TCG.

@@ -2,6 +2,10 @@
 
 ## Transportes
 
+Os comandos de diagnóstico/execução deste documento são destinados à VM de
+trabalho externa autorizada que hospeda o hipervisor. Não instale nem execute
+QEMU/libvirt ou acesse sockets do hipervisor na VM local do ChatGPT.
+
 O protocolo usa objetos JSON no canal do agente, distinto do monitor QMP do
 hipervisor. Use libvirt para domínios gerenciados; não abra simultaneamente seu
 socket interno. Para QEMU puro, use socket Unix privado (diretório 0700 do

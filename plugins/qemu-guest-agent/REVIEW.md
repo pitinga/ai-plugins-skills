@@ -26,3 +26,11 @@ Trivy/Grype ou Copilot. Homologação real exige host e VM autorizados.
 
 Validação offline local: 12/12 casos sintéticos do núcleo Python passaram (RPC
 mock, sem conexão QGA). Frontmatter, manifests, links e payloads JSON validados.
+
+## Ajuste 0.1.1
+
+Por determinação do usuário, a instalação local de QEMU é proibida: a
+inviabilidade da sandbox já foi constatada. O fluxo agora exige VM de
+trabalho externa previamente provisionada, instalação nela e guest separado
+com QGA. A ausência de acesso externo é bloqueio explícito, não motivo para
+tentar instalação local, KVM ou TCG. Alteração documental; nenhuma VM criada.

@@ -1,12 +1,25 @@
 # Host, guest, canal e provisionamento
 
+## Fronteira de execução obrigatória
+
+A VM local do ChatGPT não é o host de virtualização. Não instalar nem executar
+QEMU/libvirt ou ferramentas associadas nela; não investigar novamente a ausência
+de suporte nem tentar TCG local. Primeiro criar/provisionar a VM de trabalho
+externa autorizada por mecanismo independente do QEMU local (por exemplo, um
+runner hospedado provisionado pelo GitHub ou uma VM de infraestrutura aprovada).
+Confirmar acesso, identidade e capacidade dentro dessa VM; instalar ferramentas
+somente ali. Todos os comandos de host e provisionamento abaixo referem-se
+exclusivamente à VM de trabalho externa, e os comandos de guest ao guest que
+ela cria. Sem acesso externo aprovado: `BLOCKED_EXTERNAL_VM`. Não confundir
+instalação de QEMU no host externo com instalação do agente QGA no guest.
+
 ## Ferramentas
 
 | Contexto | Ferramentas | Condição |
 |---|---|---|
 | Host Linux | qemu-system-x86/arm, qemu-utils, libvirt-clients, daemon libvirt | pacote/serviço depende da distro; monolítico libvirtd ou modular virtqemud |
 | Provisionamento | virtinst/virt-install, cloud-image-utils/cloud-localds | imagem cloud e datasource compatíveis |
-| Automação | Bash, jq, coreutils, Python 3, bindings libvirt/libvirt_qemu | use versões suportadas, sem instalação automática |
+| Automação | Bash, jq, coreutils, Python 3, bindings libvirt/libvirt_qemu | use versões suportadas; instalação apenas no ambiente externo autorizado |
 | Disco offline | libguestfs-tools (virt-copy-in/out, virt-customize, virt-cat) | sem escritor concorrente; VM desligada para alteração |
 | Raw exclusivo | socat para diagnóstico, cliente com framing para produção | socket privado do próprio domínio, nunca socket gerenciado por libvirt |
 

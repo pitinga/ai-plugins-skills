@@ -6,6 +6,16 @@ real deve usar `libvirt.open(uri)`/`lookupByUUIDString`, fechar conexão e chama
 `libvirt_qemu.qemuAgentCommand(dom, json.dumps(request), timeout, 0)`;
 valide resultado, exceções, configuração e escopo. Não execute sem autorização.
 
+## Local de execução
+
+O adaptador real, virsh e toda operação QGA executam na VM de trabalho externa
+autorizada, nunca na VM local do ChatGPT. O controle ChatGPT pode preparar
+scripts e testar este núcleo Python com RPCs simuladas offline; mocks não
+exigem instalação de QEMU/libvirt nem demonstram operação real. A transferência
+"local" dos exemplos significa o lado cliente dentro da VM externa autorizada,
+não acesso direto ao sandbox ChatGPT. Coleta para ChatGPT exige mecanismo de
+transferência autorizado e verificação separada.
+
 ## Bash/PowerShell
 
 Monte JSON com `jq -cn --arg path "$EXECUTABLE" --argjson args "$ARGS_JSON"`

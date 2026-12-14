@@ -65,3 +65,7 @@ Next development cycle: [0.2.1 remediation plan](docs/roadmap-0.2.1.md). Release
 - QGA-01: review source and package the portable skill and five references; private plugin created.
 - QGA-02: review source candidate, run 12 offline RPC mock tests and verify CI; no live qualification implied.
 - QGA-03: verify real authorized Linux and Windows guests, RPC version/timeout, file integrity, KVM and safe lifecycle on isolated environment. No paid infrastructure, implicit permission changes or production release.
+
+### QEMU Guest Agent 0.1.1
+- Enforce external worker VM provisioning before hypervisor installation. Never retry local ChatGPT sandbox installation, KVM or TCG.
+- Keep QGA-03 live qualification pending on authorized external VM; explicit BLOCKED_EXTERNAL_VM otherwise.

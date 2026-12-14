@@ -2,6 +2,12 @@
 
 ## GitHub Actions
 
+A VM do runner provisionada para o job é o ambiente de trabalho externo; não
+é a VM local do ChatGPT. Instale QEMU/libvirt e dependências somente dentro do
+runner externo autorizado após preflight. Não teste nem instale QEMU, KVM ou
+TCG na sandbox do ChatGPT, mesmo quando o runner falhar. Sem mecanismo externo
+aprovado, registre `BLOCKED_EXTERNAL_VM`; gere plano/workflow sem executá-lo.
+
 A referência do GitHub não garante virtualização aninhada. Verifique arquitetura,
 existência e acesso de `/dev/kvm`, capacidade do runner, e execute pequeno teste
 autorizado de inicialização KVM com limite de tempo antes de criar VMs. Um
@@ -19,7 +25,8 @@ Fluxo de workflow (modelo, não arquivo executável):
 |---|---|
 | Trigger | política do repositório; PR para develop/main conforme governança; sem push indiscriminado |
 | Checkout | ação oficial, SHA imutável verificado; persist-credentials false |
-| Preflight | runner confiável, KVM real, versão, orçamento, URI, ferramentas disponíveis |
+| Preflight | VM externa identificada, runner confiável, KVM real, versão, orçamento, URI |
+| Instalação | ferramentas somente dentro da VM externa, em provisionamento autorizado |
 | Imagem | origem oficial, versão e digest fixados, verificação antes de uso |
 | Provisionamento | VM e overlay únicos, rede isolada, sem segredos de produção |
 | Readiness | guest-ping/info com deadlines, cloud-init conforme necessidade |
