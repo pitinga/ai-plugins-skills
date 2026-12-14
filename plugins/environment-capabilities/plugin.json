@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Abner"
+  },
+  "description": "Discover and verify the capabilities of the current authorized execution environment and available ChatGPT integrations.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [],
+        "category": "Productivity",
+        "defaultPrompt": "Audit the current environment and report verified capabilities and limitations.",
+        "developerName": "Abner",
+        "displayName": "EnvironmentCapabilities",
+        "longDescription": "Read-only environment and toolchain inventory, optional functional checks, and discovery of available integrations and skills. Reports evidence and limitations without collecting credentials.",
+        "shortDescription": "Environment capability audit",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  },
+  "keywords": [
+    "inventory",
+    "diagnostics",
+    "capabilities",
+    "toolchain"
+  ],
+  "name": "environment-capabilities",
+  "repository": "https://github.com/pitinga/ai-plugins-skills",
+  "version": "0.1.0"
+}

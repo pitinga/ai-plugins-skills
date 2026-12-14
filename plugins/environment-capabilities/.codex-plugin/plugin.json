@@ -1,0 +1,27 @@
+{
+  "interface": {
+    "capabilities": [],
+    "category": "Productivity",
+    "defaultPrompt": "Audit the current environment and report verified capabilities and limitations.",
+    "developerName": "Abner",
+    "displayName": "EnvironmentCapabilities",
+    "longDescription": "Read-only environment and toolchain inventory, optional functional checks, and discovery of available integrations and skills. Reports evidence and limitations without collecting credentials.",
+    "shortDescription": "Environment capability audit",
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg"
+  },
+  "name": "environment-capabilities",
+  "version": "0.1.0",
+  "description": "Discover and verify the capabilities of the current authorized execution environment and available ChatGPT integrations.",
+  "author": {
+    "name": "Abner"
+  },
+  "keywords": [
+    "inventory",
+    "diagnostics",
+    "capabilities",
+    "toolchain"
+  ],
+  "repository": "https://github.com/pitinga/ai-plugins-skills",
+  "skills": "./skills"
+}

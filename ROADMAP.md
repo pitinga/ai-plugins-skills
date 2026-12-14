@@ -60,3 +60,7 @@ Next development cycle: [0.2.1 remediation plan](docs/roadmap-0.2.1.md). Release
 - Validate manifests and references; verify exact candidate CI.
 - Private host activation and independent behavioral qualification; real project pilot with explicit reviewer and developer gates.
 - No MCP deployment or external paid dependency.
+
+
+## EnvironmentCapabilities — 0.1.0 (2026-12-13)
+Independent skills-only plugin for ChatGPT environment discovery: six skills, a Linux-oriented Python standard-library collector, an evidence/status contract and tests. Local validation: five unit tests passed; six isolated functional checks passed (ZIP/SHA-256 5 MB, Node, Git init, Java, C compile/run, loopback). Manifest/frontmatter and referenced files validated in the local archive. Private account creation succeeded and all six skill source files were returned by the installed-package read; discovery in the current conversation had not refreshed at the first check. Public source excludes actual session inventory, private account identifiers and automatically inserted author email. Added repository-compatible icon metadata and legacy manifest; functional code matches private package. No new credentials, MCP, external service, network changes or public plugin listing. CI, scanner/reviewer gates and a fresh-chat invocation remain pending. Next: run independent test suite in CI and verify invocation in a new ChatGPT Chat session. References: repository AGENTS.md and Plugin Creator create-plugin, plugin-packages and zip-requirements guidance.

@@ -11,6 +11,8 @@ Public monorepo of reusable AI-agent plugins, independent skills, and supporting
 
 | [Godot Visual Fidelity](plugins/godot-visual-fidelity/README.md) | 0.1.0 candidate | Approved Godot UI fidelity and visual QA | Source candidate; qualification pending |
 
+| [EnvironmentCapabilities](plugins/environment-capabilities/README.md) | 0.1.0 | Runtime and toolchain inventory, diagnostics and capability discovery | Private package created; local tests passed; fresh-chat qualification pending |
+
 The binary-transfer plugin includes a Python 3.10+ GitHub CLI helper and offline tests. It does not deploy a server or create a ChatGPT file bridge. No additional Python dependencies are required.
 
 ```sh
