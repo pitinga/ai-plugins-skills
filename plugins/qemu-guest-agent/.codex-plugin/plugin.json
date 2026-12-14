@@ -1,0 +1,28 @@
+{
+  "interface": {
+    "displayName": "QEMU Guest Agent",
+    "shortDescription": "QEMU, libvirt e VMs",
+    "longDescription": "Orientações revisadas para QEMU Guest Agent, libvirt, operação autorizada de VMs e CI, sem executor embutido.",
+    "developerName": "pitinga",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/logo.svg",
+    "defaultPrompt": "Revise a configuração e automação de uma VM autorizada com QEMU Guest Agent."
+  },
+  "name": "qemu-guest-agent",
+  "version": "0.1.3",
+  "description": "Skill para QEMU/KVM, libvirt e QGA, execução e transferência verificadas, ciclo de vida e CI de VMs Linux/Windows.",
+  "author": {
+    "name": "pitinga"
+  },
+  "keywords": [
+    "qemu",
+    "kvm",
+    "libvirt",
+    "qga",
+    "virtualization",
+    "devops"
+  ],
+  "skills": "./skills"
+}

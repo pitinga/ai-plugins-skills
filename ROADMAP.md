@@ -60,3 +60,20 @@ Next development cycle: [0.2.1 remediation plan](docs/roadmap-0.2.1.md). Release
 - Validate manifests and references; verify exact candidate CI.
 - Private host activation and independent behavioral qualification; real project pilot with explicit reviewer and developer gates.
 - No MCP deployment or external paid dependency.
+
+## QEMU Guest Agent Skills 0.1.0
+- QGA-01: review source and package the portable skill and five references; private plugin created.
+- QGA-02: review source candidate, run 12 offline RPC mock tests and verify CI; no live qualification implied.
+- QGA-03: verify real authorized Linux and Windows guests, RPC version/timeout, file integrity, KVM and safe lifecycle on isolated environment. No paid infrastructure, implicit permission changes or production release.
+
+### QEMU Guest Agent 0.1.1
+- Enforce external worker VM provisioning before hypervisor installation. Never retry local ChatGPT sandbox installation, KVM or TCG.
+- Keep QGA-03 live qualification pending on authorized external VM; explicit BLOCKED_EXTERNAL_VM otherwise.
+
+### QEMU Guest Agent 0.1.2 — DBG-02
+- Display-name alignment published to existing private plugin; source verified, no duplicate.
+- Fresh-session catalog and skill read verification pending; current session still returns generic internal error. Consider minimal package only after fresh-session test, preserve external VM boundary.
+
+### QEMU Guest Agent 0.1.3 — DBG-03A
+- Compact main entry point; make external-worker-only rule visible in catalog description. Preserve full workflow and five original references.
+- Account source read-back verified; existing-session loading still fails. Verify new session before a further structural isolation test or support escalation. No real VM qualification until skill loading and authorized external mechanism are confirmed.
