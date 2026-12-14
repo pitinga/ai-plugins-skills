@@ -60,3 +60,8 @@ Next development cycle: [0.2.1 remediation plan](docs/roadmap-0.2.1.md). Release
 - Validate manifests and references; verify exact candidate CI.
 - Private host activation and independent behavioral qualification; real project pilot with explicit reviewer and developer gates.
 - No MCP deployment or external paid dependency.
+
+## QEMU Guest Agent Skills 0.1.0
+- QGA-01: review source and package the portable skill and five references; private plugin created.
+- QGA-02: review source candidate, run 12 offline RPC mock tests and verify CI; no live qualification implied.
+- QGA-03: verify real authorized Linux and Windows guests, RPC version/timeout, file integrity, KVM and safe lifecycle on isolated environment. No paid infrastructure, implicit permission changes or production release.
